@@ -1,6 +1,5 @@
 <div align="center">
   <h1>The League of Extraordinary Pinkies!</h1>
-  <img width="300" alt="Fenrir tail wag" src="./assets/fenrir-tail-wag.gif" />
   <table>
     <tr>
       <td>
@@ -14,6 +13,7 @@
       </td>
     </tr>
   </table>
+  <img width="300" alt="Fenrir tail wag" src="./assets/fenrir-tail-wag.gif" />
   <h2>Union Constitution - <code>Project overview</code></h2>
   <p>A fun little project to show how you can use triple<br> 
     quotes to successfully build a dues calculator for<br>
