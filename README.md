@@ -3,13 +3,13 @@
   <table>
     <tr>
       <td>
-        <p>&bull;President: Loki</p>
-        <p>&bull;Mascot: Fenrir 🐊</p>
-        <p>&bull;Secretary: Clippy Jr.</p>
-        <p>&bull;Motto: Burdened with glorious shortcuts.</p>
-        <p>&bull;Rallying cry: Power to the Pinkies!</p>
-        <p>&bull;Official syntax: ''' '''</p>
-        <p>&bull;Anthem: Fight for Your Right to Pinkies</p>
+        <p>&bull; President: Loki</p>
+        <p>&bull; Mascot: Fenrir 🐊</p>
+        <p>&bull; Secretary: Clippy Jr.</p>
+        <p>&bull; Motto: Burdened with glorious shortcuts.</p>
+        <p>&bull; Rallying cry: Power to the Pinkies!</p>
+        <p>&bull; Official syntax: ''' '''</p>
+        <p>&bull; Anthem: Fight for Your Right to Pinkies</p>
       </td>
     </tr>
   </table>
@@ -27,11 +27,31 @@
   <h2>Union Regulations - <code>Coding Standards</code></h2>
   <p>No using <code>" "</code> only <code>''' '''</code></p>
   <h2>Workplace Inspections - <code>Testing</code></h2>
-  <p>Tests pending</p>
+  <table>
+  <tr>
+    <td>Python script execution</td>
+    <td>✅ Passed</td>
+  </tr>
+  <tr>
+    <td>Annual dues displayed correctly</td>
+    <td>✅ Passed</td>
+  </tr>
+  <tr>
+    <td>Monthly payment calculated correctly</td>
+    <td>✅ Passed</td>
+  </tr>
+  <tr>
+    <td>Triple-quote coding standard compliance</td>
+    <td>✅ Confirmed</td>
+  </tr>
+  <tr>
+    <td>Automated testing</td>
+    <td>⏳ Pending</td>
+  </tr>
+</table>
   <h2>Collective Bargaining - <code>Contribution guidelines</code></h2>
   <p>Never use <code>' '</code><br>
   Unless you REALLY need to!<br>
   Definitely don't use <code>" "</code><br>
   Only use <code>''' '''</code></p>
 </div>
-  
