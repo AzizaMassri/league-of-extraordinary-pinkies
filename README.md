@@ -19,14 +19,17 @@
     quotes to successfully build a dues calculator for<br>
     a fictitious labor union using python.</p>
   <h2>Membership Benefits - <code>Features</code></h2>
-  <p>Lots of this -> '''</p>
+  <p>Lots of these bad boys <code>''' '''</code></p>
   <h2>Joining the League - <code>Installation instructions</code></h2>
   <p>Installation and usage instructions pending code completion.</p>
   <h2>Union Regulations - <code>Coding Standards</code></h2>
-  <p>No using " only '''</p>
+  <p>No using <code>" "</code> only <code>''' '''</code></p>
   <h2>Workplace Inspections - <code>Testing</code></h2>
   <p>Tests pending</p>
   <h2>Collective Bargaining - <code>Contribution guidelines</code></h2>
-  <p>Never use double quotations!!!</p>
+  <p>Never use <code>' '</code><br>
+    Unless you REALLY need to!<br>
+    Definitely don't use <code>" "</code><br>
+    Only use <code>''' '''</code></p>
 </div>
   
