@@ -29,11 +29,11 @@
     </tr>
   </table>
   <h2>Union Constitution - <code>Project overview</code></h2>
-  <p>A fun little project to show how you can use triple
+  <p>A fun little project to show how you can use
     <br>
-    quotes to successfully build a dues calculator for
+    triple quotes to successfully build a dues
     <br>
-    a fictitious labor union using python.
+    calculator for a fictitious labor union using python.
   </p>
   <h2>Membership Benefits - <code>Features</code></h2>
   <p>Lots of these bad boys <code>''' '''</code></p>
