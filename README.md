@@ -17,6 +17,8 @@
         <p>&bull; Director of PRs: Jeff the Land Shark 🦈</p>
         <p>&bull; Secretary: Clippy Jr. 📎</p>
         <p>&bull; Director of QA: Rocket Raccoon 🦝</p>
+        <p>&bull; Director of Ed: Professor Hank Pym 🎓</p>
+        <p>&bull; Director of R&D: Dr. Hank Pym 🔬</p>
         <p>&bull; Temporary Infrastructure: DUM-E 🤖</p>
       </td>
     </tr>
