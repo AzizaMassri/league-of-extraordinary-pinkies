@@ -92,15 +92,23 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Annual dues displayed correctly</td>
+      <td>Individual monthly dues</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Monthly payment calculated correctly</td>
+      <td>Individual annual dues</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Triple-quote coding standard compliance</td>
+      <td>Collective monthly dues</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Collective annual dues</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Triple-quote compliance</td>
       <td>✅ Confirmed</td>
     </tr>
     <tr>
