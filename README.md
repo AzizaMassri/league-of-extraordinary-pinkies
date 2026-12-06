@@ -6,8 +6,8 @@
     <figcaption>A gif of Fenris wagging his tail</figcaption>
   </figure>
   <h2>Union Administration
-  <br>
-  <sub><code>Project team</code><sub>
+    <br>
+    <sub><code>Project team</code></sub>
   </h2>
   <table>
     <tr>
@@ -22,8 +22,8 @@
     </tr>
   </table>
   <h2>Union Identity
-  <br>
-  <sub><code>Project culture</code><sub>
+    <br>
+    <sub><code>Project culture</code></sub>
   </h2>
   <table>
     <tr>
@@ -36,22 +36,24 @@
     </tr>
   </table>
   <h2>Union Constitution
-  <br>
-  <sub><code>Project overview</code></sub>
+    <br>
+    <sub><code>Project overview</code></sub>
   </h2>
-  <p>A fun little project to show how you can use triple
+  <p>
+    A fun little Python project demonstrating
     <br>
-    quotes to successfully build a dues calculator for
+    the use of triple quotes to build a dues
     <br>
-    a fictitious labor union using python.
+    calculator for a fictitious labor union.
   </p>
   <h2>Membership Benefits
-  <br>
-  <sub><code>Features</code></sub></h2>
+    <br>
+    <sub><code>Features</code></sub>
+  </h2>
   <p>Lots of these bad boys <code>''' '''</code></p>
   <h2>Joining the League
-  <br>
-  <sub><code>Installation instructions</code></sub>
+    <br>
+    <sub><code>Installation instructions</code></sub>
   </h2>
   <p>Clone the repository locally and run the
     <br>
@@ -60,8 +62,8 @@
     <code>python calculator.py</code>
   </p>
   <h2>Union Regulations
-  <br>
-  <sub><code>Coding Standards</code></sub>
+    <br>
+    <sub><code>Coding Standards</code></sub>
   </h2>
   <p>No using <code>" "</code> only <code>''' '''</code></p>
   <h3>📜Constitutional Exemption📜</h3>
@@ -72,15 +74,16 @@
     <br>
     educational demonstrations of prohibited
     <br>
-    Python syntax. Their presence does not 
+    Python syntax. Their presence does not
     <br>
     constitute an endorsement or a violation
     <br>
     of the established Union Regulations.
   </p>
   <h2>Workplace Inspections
-  <br>
-  <sub><code>Testing</code></sub></h2>
+    <br>
+    <sub><code>Testing</code></sub>
+  </h2>
   <table>
     <tr>
       <td>Python script execution</td>
@@ -104,8 +107,8 @@
     </tr>
   </table>
   <h2>Collective Bargaining
-  <br>
-  <sub><code>Contribution guidelines</code>
+    <br>
+    <sub><code>Contribution guidelines</code></sub>
   </h2>
   <p>Never use <code>' '</code>
     <br>
