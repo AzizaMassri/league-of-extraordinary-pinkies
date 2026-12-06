@@ -12,7 +12,7 @@
   <table>
     <tr>
       <td>
-        <p>&bull; President: Loki Odinson👑</p>
+        <p>&bull; President: Loki Odinson 👑</p>
         <p>&bull; Mascot: Fenris Gator 🐊</p>
         <p>&bull; Director of PRs: Jeff the Land Shark 🦈</p>
         <p>&bull; Secretary: Clippy Jr. 📎</p>
