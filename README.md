@@ -32,7 +32,7 @@
       <td>
         <p>&bull; Motto: Burdened with glorious shortcuts</p>
         <p>&bull; Rallying cry: Power to the Pinkies!</p>
-        <p>&bull; Official syntax: <code>''' '''</code></p>
+        <p>&bull; Official syntax: <code>''' '''</code> (suspended)</p>
         <p>&bull; Anthem: Fight for Your Right to Pinkies</p>
       </td>
     </tr>
@@ -44,7 +44,7 @@
   <p>
     A fun little Python project demonstrating
     <br>
-    the use of triple quotes to build a dues
+    Python fundamentals through a dues
     <br>
     calculator for a fictitious labor union.
   </p>
@@ -52,12 +52,30 @@
     <br>
     <sub><code>Features</code></sub>
   </h2>
-  <p>Lots of these bad boys <code>''' '''</code></p>
+  <p>
+    Individual and collective monthly
+    <br>
+    and annual dues calculations.
+    <br>
+    Dictionary-based membership records.
+    <br>
+    No payment notices for exempt members.
+    <br>
+    Lots of these bad boys <code>''' '''</code>
+    <br>
+    (currently on educational leave).
+  </p>
   <h2>Joining the League
     <br>
     <sub><code>Installation instructions</code></sub>
   </h2>
-  <p>Clone the repository locally and run the
+  <p>
+    Requires Python 3.12 or later.
+    <br>
+    Tested using Python 3.15.3.
+  </p>
+  <p>
+    Clone the repository locally and run the
     <br>
     following command from the project directory:
     <br>
@@ -67,7 +85,50 @@
     <br>
     <sub><code>Coding Standards</code></sub>
   </h2>
-  <p>No using <code>" "</code> only <code>''' '''</code></p>
+  <p>
+    Official League syntax: <code>''' '''</code>.
+    <br>
+    Ordinary single quotes are permitted.
+    <br>
+    Double-quoted Python string delimiters
+    <br>
+    are prohibited.
+  </p>
+  <h3>
+    📜Temporary PCEP
+    <br>
+    Constitutional Exemption📜
+  </h3>
+  <p>
+    During PCEP preparation, use ordinary
+    <br>
+    single quotes for single-line strings,
+    <br>
+    triple single quotes for multiline
+    <br>
+    strings and docstrings, and <code>#</code> for comments.
+    <br>
+    Standalone string literals are not comments.
+  </p>
+  <p>
+    The double-quote prohibition and
+    <br>
+    machine-generated JSON exemption
+    <br>
+    remain unchanged.
+  </p>
+  <p>
+    The original quotation convention may
+    <br>
+    be reinstated after certification through
+    <br>
+    a separate, reviewed and tested code change.
+  </p>
+  <p>
+    Calculator conversion is complete.
+    <br>
+    Manual regression testing has passed.
+  </p>
   <h3>📜Constitutional Exemption📜</h3>
   <p>
     Double quotes appearing in this README are
@@ -108,8 +169,20 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
+      <td>Zero-dues notice suppression</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
       <td>Triple-quote compliance</td>
-      <td>✅ Confirmed</td>
+      <td>⏸️ Suspended</td>
+    </tr>
+    <tr>
+      <td>PCEP syntax conversion</td>
+      <td>✅ Complete</td>
+    </tr>
+    <tr>
+      <td>Manual regression testing</td>
+      <td>✅ Passed</td>
     </tr>
     <tr>
       <td>Automated testing</td>
@@ -120,12 +193,15 @@
     <br>
     <sub><code>Contribution guidelines</code></sub>
   </h2>
-  <p>Never use <code>' '</code>
+  <p>
+    Follow the temporary PCEP Constitutional
     <br>
-    Unless you REALLY need to!
+    Exemption during certification preparation.
     <br>
-    Definitely don't use <code>" "</code>
+    After certification, the original League
     <br>
-    Only use <code>''' '''</code>
+    quotation convention may return.
+    <br>
+    Power to the Pinkies!
   </p>
 </div>
