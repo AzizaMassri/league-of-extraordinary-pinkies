@@ -1,29 +1,29 @@
 members = [
-    {'''name''': '''Loki Odinson''', '''pinkies''': 1},
-    {'''name''': '''Fenris Gator''', '''pinkies''': 2},
-    {'''name''': '''Jeff the Land Shark''', '''pinkies''': 2},
-    {'''name''': '''Clippy Jr.''', '''pinkies''': 0},
-    {'''name''': '''Professor Hank Pym''', '''pinkies''': 2},
-    {'''name''': '''Dr. Hank Pym''', '''pinkies''': 2},
-    {'''name''': '''Rocket Raccoon''', '''pinkies''': 2},
-    {'''name''': '''DUM-E''', '''pinkies''': 2},
+    {'name': 'Loki Odinson', 'pinkies': 1},
+    {'name': 'Fenris Gator', 'pinkies': 2},
+    {'name': 'Jeff the Land Shark', 'pinkies': 2},
+    {'name': 'Clippy Jr.', 'pinkies': 0},
+    {'name': 'Professor Hank Pym', 'pinkies': 2},
+    {'name': 'Dr. Hank Pym', 'pinkies': 2},
+    {'name': 'Rocket Raccoon', 'pinkies': 2},
+    {'name': 'DUM-E', 'pinkies': 2},
 ]
 
 pinky_price_month = 11.3
 total_monthly_dues = 0
 
 for member in members:
-    if member['''pinkies'''] == 0:
+    if member['pinkies'] == 0:
         continue
-    member_price_month = member['''pinkies'''] * pinky_price_month
-    print(f'''{member['''name''']}, You owe a ${member_price_month:.2f} monthly due.''')
+    member_price_month = member['pinkies'] * pinky_price_month
+    print(f'{member['name']}, You owe a ${member_price_month:.2f} monthly due.')
     annual_dues = member_price_month * 12
-    print(f'''You owe ${annual_dues:.2f} per year''')
+    print(f'You owe ${annual_dues:.2f} per year')
     total_monthly_dues += member_price_month
     
 total_annual_dues = total_monthly_dues * 12
 
-print(f'''Total monthly Dues: ${total_monthly_dues:.2f}''')
-print(f'''Total annual Dues: ${total_annual_dues:.2f}''')
+print(f'Total monthly Dues: ${total_monthly_dues:.2f}')
+print(f'Total annual Dues: ${total_annual_dues:.2f}')
 
 
