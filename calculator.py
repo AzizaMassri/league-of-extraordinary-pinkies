@@ -18,6 +18,9 @@ total_monthly_dues = 0
 while True:
     try:
         new_member = {'name': input('What is your name? '), 'pinkies': int(input('How many pinkies do you have? '))}
+        if new_member['pinkies'] < 0:
+            print('You cannot have negative pinkies!')
+            continue
         members.append(new_member)
         break
     except ValueError:
