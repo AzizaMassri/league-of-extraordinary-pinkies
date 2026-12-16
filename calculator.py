@@ -13,6 +13,8 @@ pinky_price_month = 11.3
 total_monthly_dues = 0
 
 for member in members:
+    if member['''pinkies'''] == 0:
+        continue
     member_price_month = member['''pinkies'''] * pinky_price_month
     print(f'''{member['''name''']}, You owe a ${member_price_month:.2f} monthly due.''')
     annual_dues = member_price_month * 12
