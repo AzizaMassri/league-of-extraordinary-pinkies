@@ -14,12 +14,14 @@ members = [
 pinky_price_month = 11.3
 total_monthly_dues = 0
 
-# Add new members and validate their input
-try:
-    new_member = {'name': input('What is your name? '), 'pinkies': int(input('How many pinkies do you have? '))}
-    members.append(new_member)
-except ValueError:
-    print('Please enter a whole number.\ni.e. 2 not two or 2.0')
+# Register new members and retry invalid input
+while True:
+    try:
+        new_member = {'name': input('What is your name? '), 'pinkies': int(input('How many pinkies do you have? '))}
+        members.append(new_member)
+        break
+    except ValueError:
+        print('Please enter a whole number.\ni.e. 2 not two or 2.0')
 
 # Calculate member dues
 
