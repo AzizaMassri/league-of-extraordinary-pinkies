@@ -1,3 +1,5 @@
+# Member data
+
 members = [
     {'name': 'Loki Odinson', 'pinkies': 1},
     {'name': 'Fenris Gator', 'pinkies': 2},
@@ -11,8 +13,12 @@ members = [
 
 pinky_price_month = 11.3
 total_monthly_dues = 0
+
+# Add new members
 new_member = {'name': input('What is your name? '), 'pinkies': int(input('How many pinkies do you have? '))}
 members.append(new_member)
+
+# Calculate member dues
 
 for member in members:
     if member['pinkies'] == 0:
