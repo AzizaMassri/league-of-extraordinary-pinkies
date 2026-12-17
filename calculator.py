@@ -1,16 +1,14 @@
-# Member data
+import csv
+# Import member data
 
-members = [
-    {'name': 'Loki Odinson', 'pinkies': 1},
-    {'name': 'Fenris Gator', 'pinkies': 2},
-    {'name': 'Jeff the Land Shark', 'pinkies': 2},
-    {'name': 'Clippy Jr.', 'pinkies': 0},
-    {'name': 'Professor Hank Pym', 'pinkies': 2},
-    {'name': 'Dr. Hank Pym', 'pinkies': 2},
-    {'name': 'Rocket Raccoon', 'pinkies': 2},
-    {'name': 'DUM-E', 'pinkies': 2},
-]
+members = []
 
+with open('members.csv', newline='') as f:
+    reader = csv.reader(f)
+    next(reader)
+    for row in reader:
+        member = {'name': row[0], 'pinkies': int(row[1])}
+        members.append(member)
 pinky_price_month = 11.3
 total_monthly_dues = 0
 
