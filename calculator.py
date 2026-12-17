@@ -39,6 +39,9 @@ while True:
         if new_member_pinkies < 0:
             print('You cannot have negative pinkies!')
             continue
+        with open('members.csv', 'a', newline ='') as f:
+            writer = csv.writer(f)
+            writer.writerow([new_member_name, new_member_pinkies]) 
         new_member = {'name': new_member_name, 'pinkies': new_member_pinkies}
         members.append(new_member)
         break
