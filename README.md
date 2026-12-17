@@ -14,7 +14,11 @@
       <td>
         <p>&bull; President: Loki Odinson 👑</p>
         <p>&bull; Mascot: Fenris Gator 🐊</p>
-        <p>&bull; Director of PRs: Jeff the Land Shark 🦈</p>
+        <p align="center">
+          &bull; Director of PRs: Jeff the Land Shark 🦈
+          <br>
+          <sub>Bronze Pull Shark 🦈</sub>
+        </p>
         <p>&bull; Secretary: Clippy Jr. 📎</p>
         <p>&bull; Director of QA: Rocket Raccoon 🦝</p>
         <p>&bull; Director of Ed: Professor Hank Pym 🎓</p>
