@@ -9,8 +9,15 @@ members = []
 try:
     with open('members.csv', newline='') as f:
         reader = csv.reader(f)
-        next(reader)
+        header = next(reader)
+        if header != ['name', 'pinkies']:
+            print("Your header isn't correct")
+            sys.exit(1)
         for row in reader:
+            number_of_columns = len(row)
+            if number_of_columns != 2:
+                print('Your column count is incorrect, oh wise one. Fix your file.')
+                sys.exit(1)
             member = {'name': row[0], 'pinkies': int(row[1])}
             if member['pinkies'] < 0:
                 print('You cannot have negative pinkies! Fix your csv file')
@@ -21,9 +28,6 @@ except FileNotFoundError:
     sys.exit(1)
 except ValueError:
     print('Invalid pinky count in membership file. Please correct the file.')
-    sys.exit(1)
-except IndexError:
-    print("You're missing a column oh wise one, fix your file")
     sys.exit(1)
 except StopIteration:
     print('Thanos snapped on your membership data, find your missing members.')
