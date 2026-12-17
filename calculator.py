@@ -1,14 +1,21 @@
+# Library loading
 import csv
+import sys
+
 # Import member data
 
 members = []
-
-with open('members.csv', newline='') as f:
-    reader = csv.reader(f)
-    next(reader)
-    for row in reader:
-        member = {'name': row[0], 'pinkies': int(row[1])}
-        members.append(member)
+try:
+    with open('members.csv', newline='') as f:
+        reader = csv.reader(f)
+        next(reader)
+        for row in reader:
+            member = {'name': row[0], 'pinkies': int(row[1])}
+            members.append(member)
+except FileNotFoundError:
+    print("President Loki, you've lost your members")
+    sys.exit(1)
+    
 pinky_price_month = 11.3
 total_monthly_dues = 0
 
