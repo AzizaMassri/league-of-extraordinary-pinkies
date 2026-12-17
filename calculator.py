@@ -68,6 +68,9 @@ while True:
         break
     except ValueError:
         print('Please enter a whole number.\ni.e. 2 not two or 2.0')
+    except OSError:
+        print('The multiverse is collapsing, cannot add new member.')
+        sys.exit(1)
 
 # Calculate member dues
 
