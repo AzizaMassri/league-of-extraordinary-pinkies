@@ -5,15 +5,28 @@ import sys
 # Import member data
 
 members = []
+
 try:
     with open('members.csv', newline='') as f:
         reader = csv.reader(f)
         next(reader)
         for row in reader:
             member = {'name': row[0], 'pinkies': int(row[1])}
+            if member['pinkies'] < 0:
+                print('You cannot have negative pinkies! Fix your csv file')
+                sys.exit(1)
             members.append(member)
 except FileNotFoundError:
     print("President Loki, you've lost your members")
+    sys.exit(1)
+except ValueError:
+    print('Invalid pinky count in membership file. Please correct the file.')
+    sys.exit(1)
+except IndexError:
+    print("You're missing a column oh wise one, fix your file")
+    sys.exit(1)
+except StopIteration:
+    print('Thanos snapped on your membership data, find your missing members.')
     sys.exit(1)
 
 # Register new members and retry invalid input
