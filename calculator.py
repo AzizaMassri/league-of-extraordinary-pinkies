@@ -17,7 +17,16 @@ total_monthly_dues = 0
 # Register new members and retry invalid input
 while True:
     try:
-        new_member_name = input('What is your name? ').strip()
+        new_member_name = input('What is your name? ').split()
+        new_member_name = ' '.join(new_member_name)
+        duplicate_found = False
+        for member in members:
+            if new_member_name.lower() == member['name'].lower():
+                duplicate_found = True
+                break
+        if duplicate_found == True:
+            print('Member already exists.')
+            continue
         if len(new_member_name) == 0:
             print('We know you have a name!')
             continue
