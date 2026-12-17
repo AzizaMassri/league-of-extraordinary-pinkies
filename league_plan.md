@@ -89,17 +89,18 @@ financial totals remained unchanged at the time of conversion.
 | Dr. Hank Pym | 2 |
 | Rocket Raccoon | 2 |
 | DUM-E | 2 |
-| **Total** | **13** |
+| Groot | 2 |
+| **Total** | **15** |
 
 ### Current Collective Dues
 
 | Metric | Total |
 | --- | ---: |
-| Registered members | 8 |
-| Dues-paying members | 7 |
-| Qualifying pinkies | 13 |
-| Monthly dues | $146.90 |
-| Annual dues | $1,762.80 |
+| Registered members | 9 |
+| Dues-paying members | 8 |
+| Qualifying pinkies | 15 |
+| Monthly dues | $169.50 |
+| Annual dues | $2,034.00 |
 
 ## Future Membership Expansion
 
@@ -109,7 +110,6 @@ to the calculator.
 
 | Prospective Member | Qualifying Pinkies |
 | --- | ---: |
-| Groot | 2 |
 | Doctor Octopus | 6 |
 | Deadpool | 2 |
 | Vision | 2 |
@@ -126,15 +126,16 @@ to the calculator.
 | Throg | 2 |
 | Spider-Man (Peter Parker) | 2 |
 | Alligator Loki | 2 |
+| Mobius M. Mobius | 2 |
 
 ### Membership Projection
 
-- Current members: 8
+- Current members: 9
 - Prospective members: 17
-- Projected total membership: 25
-- Known projected qualifying pinkies: 47
-- Minimum projected monthly dues: $531.10
-- Minimum projected annual dues: $6,373.20
+- Projected total membership: 26
+- Known projected qualifying pinkies: 49
+- Minimum projected monthly dues: $553.70
+- Minimum projected annual dues: $6,644.40
 
 Final projections depend on the resolution of
 exceptional membership cases.
@@ -218,8 +219,8 @@ is lifted under the following conditions:
 | One qualifying pinky | $11.30 monthly | Passed |
 | Two qualifying pinkies | $22.60 monthly | Passed |
 | Individual annual dues | Monthly dues × 12 | Passed |
-| Collective monthly dues | $146.90 | Passed |
-| Collective annual dues | $1,762.80 | Passed |
+| Original roster monthly dues | $146.90 | Passed |
+| Original Roster annual dues | $1,762.80 | Passed |
 | Currency formatting | Two decimal places | Passed |
 | Dictionary refactoring | Correct dues | Passed |
 | Triple-quote compliance | Original convention | Suspended |
@@ -295,6 +296,9 @@ are finalized.
   ✅ Handle registration filesystem failures.<br>
   ✅ Complete manual CSV integration testing.<br>
   ✅ Include the initial membership CSV in version control.<br>
+  ✅ First permanent member registration completed
+  successfully (Groot).<br>
+  ✅ Clarify registration prompts for administrator-managed registration.
 
 The calculator now loads membership dictionaries from
 `members.csv` and saves one validated new registration per
