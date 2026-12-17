@@ -15,9 +15,6 @@ try:
 except FileNotFoundError:
     print("President Loki, you've lost your members")
     sys.exit(1)
-    
-pinky_price_month = 11.3
-total_monthly_dues = 0
 
 # Register new members and retry invalid input
 while True:
@@ -56,6 +53,9 @@ while True:
         print('Please enter a whole number.\ni.e. 2 not two or 2.0')
 
 # Calculate member dues
+
+pinky_price_month = 11.3
+total_monthly_dues = 0
 
 for member in members:
     if member['pinkies'] == 0:
