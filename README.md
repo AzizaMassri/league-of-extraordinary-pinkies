@@ -59,6 +59,18 @@
     <br>
     Dictionary-based membership records.
     <br>
+    Interactive registration with input
+    <br>
+    validation.
+    <br>
+    Case-insensitive duplicate name prevention.
+    <br>
+    Persistent membership records in <code>members.csv</code>.
+    <br>
+    CSV structure validation and file-error
+    <br>
+    handling.
+    <br>
     No payment notices for exempt members.
     <br>
     Lots of these bad boys <code>''' '''</code>
@@ -77,9 +89,47 @@
   <p>
     Clone the repository locally and run the
     <br>
-    following command from the project directory:
+    following command from the project
+    <br>
+    directory:
     <br>
     <code>python calculator.py</code>
+  </p>
+  <p>
+    The repository includes the initial
+    <br>
+    fictional membership roster.
+    <br>
+    Enter a member name and a non-negative
+    <br>
+    whole-number pinky count.
+    <br>
+    Names must contain at least one letter;
+    <br>
+    whitespace is normalized.
+    <br>
+    Invalid registration input can be retried.
+    <br>
+    A successful registration updates
+    <br>
+    <code>members.csv</code>
+    <br>
+    and displays the updated dues totals.
+  </p>
+  <p>
+    The CSV header must be <code>name,pinkies</code>.
+    <br>
+    Keep the CSV in the project directory.
+    <br>
+    Registrations modify the local tracked CSV;
+    <br>
+    publishing roster changes requires a
+    <br>
+    separate Git commit and push.
+    <br>
+    Use fictional data only in the public
+    <br>
+    membership file.
   </p>
   <h2>Union Regulations
     <br>
@@ -185,10 +235,78 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
+      <td>Interactive registration and invalid-input
+        <br>
+        retries
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Name validation and whitespace normalization</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Case-insensitive duplicate name rejection</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>CSV loading and registration persistence</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Missing and completely empty CSV handling</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Incorrect header and column-count rejection</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Invalid and negative stored pinky counts</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Simulated registration write failure</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Successful registration after CSV validation
+        <br>
+        changes
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
       <td>Automated testing</td>
       <td>⏳ Pending</td>
     </tr>
   </table>
+  <h3>Outstanding TVA Investigations</h3>
+  <p>
+    Testing is manual; automated tests are
+    <br>
+    pending.
+    <br>
+    Duplicate detection compares full names, not
+    <br>
+    identities.
+    <br>
+    Existing CSV names and duplicates are not
+    <br>
+    validated.
+    <br>
+    Header-only files are accepted; other read
+    <br>
+    errors may be unhandled.
+    <br>
+    Partial-write recovery and strict CSV
+    <br>
+    parsing are not implemented.
+    <br>
+    Payment tracking and outstanding balances
+    <br>
+    remain planned.
+  </p>
   <h2>Collective Bargaining
     <br>
     <sub><code>Contribution guidelines</code></sub>

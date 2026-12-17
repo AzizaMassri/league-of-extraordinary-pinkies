@@ -1,6 +1,8 @@
-DUM-E.html
-members.csv
-
-
 # Local VS Code settings
 .vscode/
+
+# Local experimental files
+csv-test.py
+members-empty.csv
+members-test.csv
+DUM-E.html

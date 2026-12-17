@@ -1,18 +1,37 @@
-# Member data
+# Library loading
+import csv
+import sys
 
-members = [
-    {'name': 'Loki Odinson', 'pinkies': 1},
-    {'name': 'Fenris Gator', 'pinkies': 2},
-    {'name': 'Jeff the Land Shark', 'pinkies': 2},
-    {'name': 'Clippy Jr.', 'pinkies': 0},
-    {'name': 'Professor Hank Pym', 'pinkies': 2},
-    {'name': 'Dr. Hank Pym', 'pinkies': 2},
-    {'name': 'Rocket Raccoon', 'pinkies': 2},
-    {'name': 'DUM-E', 'pinkies': 2},
-]
+# Import member data
 
-pinky_price_month = 11.3
-total_monthly_dues = 0
+members = []
+
+try:
+    with open('members.csv', newline='') as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        if header != ['name', 'pinkies']:
+            print("Your header isn't correct")
+            sys.exit(1)
+        for row in reader:
+            number_of_columns = len(row)
+            if number_of_columns != 2:
+                print('Your column count is incorrect, oh wise one. Fix your file.')
+                sys.exit(1)
+            member = {'name': row[0], 'pinkies': int(row[1])}
+            if member['pinkies'] < 0:
+                print('You cannot have negative pinkies! Fix your csv file')
+                sys.exit(1)
+            members.append(member)
+except FileNotFoundError:
+    print("President Loki, you've lost your members")
+    sys.exit(1)
+except ValueError:
+    print('Invalid pinky count in membership file. Please correct the file.')
+    sys.exit(1)
+except StopIteration:
+    print('Thanos snapped on your membership data, find your missing members.')
+    sys.exit(1)
 
 # Register new members and retry invalid input
 while True:
@@ -41,13 +60,22 @@ while True:
         if new_member_pinkies < 0:
             print('You cannot have negative pinkies!')
             continue
+        with open('members.csv', 'a', newline ='') as f:
+            writer = csv.writer(f)
+            writer.writerow([new_member_name, new_member_pinkies]) 
         new_member = {'name': new_member_name, 'pinkies': new_member_pinkies}
         members.append(new_member)
         break
     except ValueError:
         print('Please enter a whole number.\ni.e. 2 not two or 2.0')
+    except OSError:
+        print('The multiverse is collapsing, cannot add new member.')
+        sys.exit(1)
 
 # Calculate member dues
+
+pinky_price_month = 11.3
+total_monthly_dues = 0
 
 for member in members:
     if member['pinkies'] == 0:

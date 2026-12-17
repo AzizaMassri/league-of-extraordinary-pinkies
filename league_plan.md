@@ -32,6 +32,16 @@ to the bit.
   human-authored League Python code.
 - Machine-generated JSON is exempt from quotation
   restrictions.
+- Registration names must contain at least one alphabetic
+  character. Leading, trailing, and repeated internal
+  whitespace is normalized.
+- Duplicate full names are rejected without regard to case.
+  Distinct names may represent distinct variants; identity
+  verification is not implemented.
+- Pinky counts must be non-negative integers.
+- Invalid interactive input is retried. Detected invalid
+  stored data or registration filesystem errors terminate
+  the program rather than proceeding with dues calculations.
 
 These are fictional business rules.
 
@@ -54,7 +64,7 @@ that calculator behavior remains unchanged.
 
 The calculator syntax conversion is complete. Manual
 regression testing confirmed that payment notices and
-financial totals remain unchanged.
+financial totals remained unchanged at the time of conversion.
 
 ## Development Environment
 
@@ -159,15 +169,15 @@ is lifted under the following conditions:
 
 - What additional information should membership
   records contain?
-- How should new members register?
-- How should duplicate registrations be prevented?
+- How should member identity and existing-record duplicates
+  be verified beyond full-name comparison?
 - How should exceptional membership cases be handled?
-- What input validation is required?
+- What additional stored-data validation is required?
 - How should payments and outstanding balances
   be tracked?
 - How should monetary values be represented to
   ensure accurate financial calculations?
-- How should membership data be stored?
+- What longer-term storage and recovery strategy is appropriate?
 - How should quotation compliance be enforced
   automatically after PCEP certification?
 
@@ -175,28 +185,26 @@ is lifted under the following conditions:
 
 ### Current Implementation
 
-- **Inputs:** A list of membership dictionaries
-  containing member names and qualifying pinky
-  counts, and the monthly per-pinky rate.
-- **Steps:** Iterate through membership records,
-  skip members with zero qualifying pinkies,
-  calculate individual monthly and annual dues,
-  accumulate monthly dues, and calculate collective
-  annual dues.
-- **Outputs:** Individual monthly and annual payment
-  notices for dues-paying members, and collective
-  monthly and annual dues.
+- **Inputs:** The tracked `members.csv` file with `name,pinkies`
+  columns, interactive member name and pinky count, and the
+  monthly per-pinky rate.
+- **Steps:** Load CSV rows into membership dictionaries;
+  validate the header, row lengths and pinky counts; normalize
+  and validate the new name; reject duplicate full names;
+  validate the new pinky count; append the validated record
+  to CSV before adding it to the in-memory list; calculate
+  individual and collective dues, skipping exempt members.
+- **Outputs:** One new persistent membership record per
+  successful run, validation or file-error messages, individual
+  payment notices, and collective monthly and annual dues.
 
 ### Planned Functionality
 
-- **Inputs:** User-entered membership information,
-  qualifying pinky counts, and payment information.
-- **Steps:** Register members, validate information,
-  calculate dues, record payments, calculate outstanding
-  balances, and store and retrieve membership records.
-- **Outputs:** Membership records, individual and
-  collective dues, payment records, outstanding
-  balances, and validation messages.
+- **Inputs:** Additional membership and payment information.
+- **Steps:** Apply exceptional membership rules, record payments,
+  calculate outstanding balances, and improve storage reliability.
+- **Outputs:** Payment records, outstanding balances, and
+  expanded membership management information.
 
 ## Test Cases
 
@@ -215,28 +223,44 @@ is lifted under the following conditions:
 | Currency formatting | Two decimal places | Passed |
 | Dictionary refactoring | Correct dues | Passed |
 | Triple-quote compliance | Original convention | Suspended |
-| PCEP syntax conversion | Single-quoted strings | Passed |
+| PCEP syntax conversion | Single-quoted strings | Previously passed; review pending |
 | Regression testing | Output unchanged | Passed |
+| Six qualifying pinkies | $67.80 monthly / $813.60 annually | Passed |
+| Valid registration | Member record created | Passed |
+| Invalid or negative interactive pinky count | Rejected and retried | Passed |
+| Empty, whitespace-only, numeric or punctuation-only name | Rejected | Passed |
+| Name with letters and digits | Accepted | Passed |
+| Name whitespace normalization | Normalized | Passed |
+| Duplicate name, case and whitespace variants | Rejected | Passed |
+| CSV loading | Existing records loaded | Passed |
+| CSV append | Existing records preserved; new row saved | Passed |
+| Missing CSV | Error and termination | Passed |
+| Completely empty CSV | Error and termination | Passed |
+| Non-integer or negative stored count | Error and termination | Passed |
+| Incorrect header | Error and termination | Passed |
+| Missing or extra columns | Error and termination | Passed |
+| Missing write destination directory | Error; test roster unchanged | Passed |
+| Final successful test registration | 13 members, 27 pinkies; $305.10 monthly / $3,661.20 annually | Passed |
+
+The CSV and registration experiments used temporary test data.
+The final test roster is not the official membership roster.
 
 The original quotation convention was verified before
-its temporary suspension. Current syntax testing covers
-the string literals and f-strings in the calculator.
+its temporary suspension. Earlier syntax testing covered
+the string literals and f-strings.
+New error messages include double-quoted literals; full quotation
+compliance has not been reverified.
 
-Multiline strings and docstrings are not currently
-used by the calculator.
+Docstrings are not currently used by the calculator.
 
 ### Planned Testing
 
 | Test | Expected Result |
 | --- | --- |
-| Six qualifying pinkies | $67.80 monthly |
-| Six qualifying pinkies | $813.60 annually |
-| Empty membership collection | Zero collective dues |
-| Negative pinky count | Rejected |
-| Invalid pinky count | Rejected |
-| Empty member name | Rejected |
-| Duplicate registration | Rejected |
-| Valid registration | Member record created |
+| Header-only CSV | Confirm intended empty-roster policy |
+| Existing invalid or duplicate names | Define and test validation |
+| Other CSV read errors | Define and test handling |
+| Partial-write failure | Define and test recovery |
 | Automated quotation inspection | Violations detected |
 | Automated dues testing | Correct calculated values |
 
@@ -262,21 +286,38 @@ are finalized.
   ✅ Upgrade the Python development environment.<br>
   ✅ Standardize string delimiters for PCEP preparation.<br>
   ✅ Complete manual calculator regression testing.<br>
+  ✅ Implement interactive registration and input retries.<br>
+  ✅ Validate names and pinky counts.<br>
+  ✅ Prevent duplicate full-name registrations.<br>
+  ✅ Load and append membership records using CSV.<br>
+  ✅ Handle missing and completely empty membership files.<br>
+  ✅ Validate CSV headers, column counts and stored pinky counts.<br>
+  ✅ Handle registration filesystem failures.<br>
+  ✅ Complete manual CSV integration testing.<br>
+  ✅ Include the initial membership CSV in version control.<br>
 
-The current calculator uses predefined membership
-records stored in a list of dictionaries. Interactive
-registration, payment tracking, and persistent storage
-have not yet been implemented.
+The calculator now loads membership dictionaries from
+`members.csv` and saves one validated new registration per
+successful run. The initial roster is included in the repository
+so a fresh clone can run without manually creating a CSV.
+Local roster changes require a separate Git commit and push to
+be published. Only fictional membership data belongs in the
+public CSV.
 
-A local membership CSV exists as prospective test
-data and is excluded from version control. The
-calculator does not currently read from or write
-to this file.
+### Known Limitations
+
+- Existing CSV names and duplicate records are not validated.
+- Full-name comparison does not establish member identity.
+- A header-only CSV is accepted; its intended policy is unresolved.
+- Read errors other than a missing file may be unhandled.
+- Strict CSV parsing and partial-write recovery are not implemented.
+- Automated tests, payment tracking and outstanding balances
+  are not implemented.
 
 ## Proposed Development Roadmap
 
-- [ ] Implement interactive membership registration.
-- [ ] Implement input validation.
+- [x] Implement interactive membership registration.
+- [x] Implement initial registration and CSV input validation.
 - [ ] Define exceptional membership rules.
 - [ ] Register approved prospective members.
 - [ ] Separate business logic into reusable functions.
@@ -287,11 +328,12 @@ to this file.
 - [ ] Develop an automated quotation compliance
   checker after PCEP certification.
 - [ ] Integrate automated checks into GitHub workflows.
-- [ ] Implement persistent membership data storage.
+- [x] Implement persistent membership data storage using CSV.
+- [ ] Improve stored-data validation and file recovery.
 - [ ] Implement payment tracking.
 - [ ] Implement outstanding balance calculations.
 
-JSON and CSV are potential storage formats.
+CSV is the current storage format.
 No final database decision has been made.
 
 ## Future Improvements
