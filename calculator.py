@@ -20,7 +20,7 @@ try:
                 sys.exit(1)
             member = {'name': row[0], 'pinkies': int(row[1])}
             if member['pinkies'] < 0:
-                print('You cannot have negative pinkies! Fix your csv file')
+                print('Members cannot have negative pinkies!! Fix your csv file')
                 sys.exit(1)
             members.append(member)
 except FileNotFoundError:
@@ -36,7 +36,7 @@ except StopIteration:
 # Register new members and retry invalid input
 while True:
     try:
-        new_member_name = input('What is your name? ').split()
+        new_member_name = input('Enter member name: ').split()
         new_member_name = ' '.join(new_member_name)
         duplicate_found = False
         for member in members:
@@ -47,18 +47,18 @@ while True:
             print('Member already exists.')
             continue
         if len(new_member_name) == 0:
-            print('We know you have a name!')
+            print('Even Groot has a name. Try again.')
             continue
         letter_count = 0
         for char in new_member_name:
             if char.isalpha():
                 letter_count += 1
         if letter_count < 1:
-            print('Enter your government name please!')
+            print('The TVA requires at least one letter.')
             continue
-        new_member_pinkies = int(input('How many pinkies do you have? '))
+        new_member_pinkies = int(input('Enter qualifying pinky count: '))
         if new_member_pinkies < 0:
-            print('You cannot have negative pinkies!')
+            print('Members cannot have negative pinkies!')
             continue
         with open('members.csv', 'a', newline ='') as f:
             writer = csv.writer(f)
