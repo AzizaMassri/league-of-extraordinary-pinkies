@@ -41,6 +41,24 @@
       </td>
     </tr>
   </table>
+  <h2>Official Development Soundtrack
+    <br>
+    <sub><code>Project playlist</code></sub>
+  </h2>
+  <table>
+    <tr>
+      <td align="center">
+        <p>
+          🎶 <a href="https://open.spotify.com/playlist/3kvHNhvsdlFqWTu05hyVZg?si=3869f9ecd4f64966">League of
+            Extraordinary Pinkies</a> 🎶
+          <br>
+          For the ultimate Python experience.
+          <br>
+          Burdened with glorious playlists. 🐊
+        </p>
+      </td>
+    </tr>
+  </table>
   <h2>Union Constitution
     <br>
     <sub><code>Project overview</code></sub>
