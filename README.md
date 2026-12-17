@@ -97,7 +97,7 @@
     <br>
     directory:
     <br>
-    <code>python calculator.py</code>
+    <code>python membership.py</code>
   </p>
   <p>
     The repository includes the initial

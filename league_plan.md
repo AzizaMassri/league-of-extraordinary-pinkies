@@ -16,7 +16,10 @@ to the bit.
 
 - Monthly dues are $11.30 per qualifying pinky, inspired
   by Loki's TVA designation, L1130.
-- Annual dues are $135.60 per qualifying pinky.
+- Projected annual dues are $135.60 per currently
+  assessed qualifying pinky.
+- Annual dues projections are estimates, not fixed
+  annual payment obligations.
 - No discounts apply. Members pay according to their
   qualifying pinky count.
 - A qualifying pinky is the outermost digit on each hand
@@ -42,6 +45,8 @@ to the bit.
 - Invalid interactive input is retried. Detected invalid
   stored data or registration filesystem errors terminate
   the program rather than proceeding with dues calculations.
+- Qualifying pinky counts are assessed on the 11th
+  of every month, the official dues collection date.
 
 These are fictional business rules.
 
@@ -118,10 +123,10 @@ to the calculator.
 | Cosmo the Spacedog | 2 |
 | Goose the Flerken | 2 |
 | Korg | 2 |
-| Miek | TBD |
+| Miek | 0 |
 | Venom | 2 |
-| Mystique | 2 |
-| Multiple Man | TBD |
+| Mystique | Variable (min 2) |
+| Multiple Man | Variable (min 2) |
 | Thanos | 2 |
 | Throg | 2 |
 | Spider-Man (Peter Parker) | 2 |
@@ -133,24 +138,25 @@ to the calculator.
 - Current members: 9
 - Prospective members: 17
 - Projected total membership: 26
-- Known projected qualifying pinkies: 49
-- Minimum projected monthly dues: $553.70
-- Minimum projected annual dues: $6,644.40
+- Minimum projected qualifying pinkies: 51
+- Minimum projected monthly dues: $576.30
+- Minimum projected annual dues: $6,915.60
 
-Final projections depend on the resolution of
-exceptional membership cases.
+Actual dues may exceed these projections depending
+on qualifying pinky counts on the collection date.
 
 ### Exceptional Membership Cases
 
 - Doctor Octopus qualifies for six pinkies, including
   his mechanical appendages.
-- Miek requires further anatomical assessment.
-- Venom requires clarification of shared-body
-  membership rules.
-- Mystique requires clarification of shapeshifting
-  and qualifying pinky counts.
-- Multiple Man requires clarification of duplicate
-  membership and dues obligations.
+- Miek has zero qualifying pinkies and is exempt
+  from dues.
+- Venom incurs dues for one shared physical body.
+- Mystique must pay for a minimum of two qualifying
+  pinkies. Additional qualifying pinkies present on
+  the dues collection date incur additional dues.
+- Multiple Man incurs dues for all qualifying pinkies
+  across his bodies present on the dues collection date.
 - Thanos is prohibited from snapping during
   union meetings.
 
@@ -172,7 +178,8 @@ is lifted under the following conditions:
   records contain?
 - How should member identity and existing-record duplicates
   be verified beyond full-name comparison?
-- How should exceptional membership cases be handled?
+- How should monthly pinky assessments be recorded
+  and exceptional membership rules enforced?
 - What additional stored-data validation is required?
 - How should payments and outstanding balances
   be tracked?
@@ -298,7 +305,12 @@ are finalized.
   ✅ Include the initial membership CSV in version control.<br>
   ✅ First permanent member registration completed
   successfully (Groot).<br>
-  ✅ Clarify registration prompts for administrator-managed registration.
+  ✅ Clarify registration prompts for administrator-managed registration.<br>
+  ✅ Define exceptional membership rules.<br>
+  ✅ Establish monthly assessment and annual dues
+  projection policies.<br>
+  ✅ Rename calculator.py to membership.py to reflect
+  expanded membership management functionality.
 
 The calculator now loads membership dictionaries from
 `members.csv` and saves one validated new registration per
@@ -322,7 +334,9 @@ public CSV.
 
 - [x] Implement interactive membership registration.
 - [x] Implement initial registration and CSV input validation.
-- [ ] Define exceptional membership rules.
+- [x] Define exceptional membership rules.
+- [ ] Implement exceptional membership rules.
+- [ ] Implement monthly pinky assessments.
 - [ ] Register approved prospective members.
 - [ ] Separate business logic into reusable functions.
 - [ ] Evaluate monetary precision and representation.
