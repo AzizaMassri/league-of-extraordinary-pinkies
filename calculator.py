@@ -1,3 +1,5 @@
+# Member data
+
 members = [
     {'name': 'Loki Odinson', 'pinkies': 1},
     {'name': 'Fenris Gator', 'pinkies': 2},
@@ -11,6 +13,41 @@ members = [
 
 pinky_price_month = 11.3
 total_monthly_dues = 0
+
+# Register new members and retry invalid input
+while True:
+    try:
+        new_member_name = input('What is your name? ').split()
+        new_member_name = ' '.join(new_member_name)
+        duplicate_found = False
+        for member in members:
+            if new_member_name.lower() == member['name'].lower():
+                duplicate_found = True
+                break
+        if duplicate_found == True:
+            print('Member already exists.')
+            continue
+        if len(new_member_name) == 0:
+            print('We know you have a name!')
+            continue
+        letter_count = 0
+        for char in new_member_name:
+            if char.isalpha():
+                letter_count += 1
+        if letter_count < 1:
+            print('Enter your government name please!')
+            continue
+        new_member_pinkies = int(input('How many pinkies do you have? '))
+        if new_member_pinkies < 0:
+            print('You cannot have negative pinkies!')
+            continue
+        new_member = {'name': new_member_name, 'pinkies': new_member_pinkies}
+        members.append(new_member)
+        break
+    except ValueError:
+        print('Please enter a whole number.\ni.e. 2 not two or 2.0')
+
+# Calculate member dues
 
 for member in members:
     if member['pinkies'] == 0:
