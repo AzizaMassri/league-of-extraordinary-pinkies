@@ -308,7 +308,9 @@ are finalized.
   ✅ Clarify registration prompts for administrator-managed registration.<br>
   ✅ Define exceptional membership rules.<br>
   ✅ Establish monthly assessment and annual dues
-  projection policies.
+  projection policies.<br>
+  ✅ Rename calculator.py to membership.py to reflect
+  expanded membership management functionality.
 
 The calculator now loads membership dictionaries from
 `members.csv` and saves one validated new registration per
