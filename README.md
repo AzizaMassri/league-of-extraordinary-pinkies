@@ -14,9 +14,8 @@
       <td>
         <p>&bull; President: Loki Odinson 👑</p>
         <p>&bull; Mascot: Fenris Gator 🐊</p>
+        <p>&bull; Director of PRs: Jeff the Land Shark 🦈</p>
         <p align="center">
-          &bull; Director of PRs: Jeff the Land Shark 🦈
-          <br>
           <sub>Bronze Pull Shark 🦈</sub>
         </p>
         <p>&bull; Secretary: Clippy Jr. 📎</p>
@@ -64,11 +63,11 @@
     <sub><code>Project overview</code></sub>
   </h2>
   <p>
-    A fun little Python project demonstrating
+    A fun little Python project exploring
     <br>
-    Python fundamentals through a dues
+    software development through membership
     <br>
-    calculator for a fictitious labor union.
+    and dues management for a fictional union.
   </p>
   <h2>Membership Benefits
     <br>
@@ -85,9 +84,17 @@
     <br>
     validation.
     <br>
-    Case-insensitive duplicate name prevention.
+    Reusable registration and dues functions.
     <br>
-    Persistent membership records in <code>members.csv</code>.
+    Interactive administrator menu.
+    <br>
+    Case-insensitive duplicate checks
+    <br>
+    during registration and CSV loading.
+    <br>
+    Persistent membership records in
+    <br>
+    <code>members.csv</code>.
     <br>
     CSV structure validation and file-error
     <br>
@@ -122,15 +129,28 @@
     <br>
     fictional membership roster.
     <br>
-    Enter a member name and a non-negative
+    Select an option from the menu:
     <br>
-    whole-number pinky count.
+    1. View member dues
+    <br>
+    2. Register a new member
+    <br>
+    3. Exit
+    <br>
+    The menu repeats until you choose Exit.
+    <br>
+    Invalid selections are rejected.
+  </p>
+  <p>
+    To register, enter a member name and
+    <br>
+    a non-negative whole-number pinky count.
     <br>
     Names must contain at least one letter;
     <br>
     whitespace is normalized.
     <br>
-    Invalid registration input can be retried.
+    Invalid input is rejected; try again.
     <br>
     A successful registration updates
     <br>
@@ -162,32 +182,36 @@
     <br>
     Ordinary single quotes are permitted.
     <br>
-    Double-quoted Python string delimiters
+    Double-quoted Python delimiters are banned
     <br>
-    are prohibited.
+    except under the temporary exemption.
   </p>
   <h3>
-    📜Temporary PCEP
+    📜 Temporary PCEP 📜
     <br>
-    Constitutional Exemption📜
+    Constitutional Exemption
   </h3>
   <p>
-    During PCEP preparation, use ordinary
+    During PCEP preparation, prefer ordinary
     <br>
-    single quotes for single-line strings,
+    single quotes for single-line strings.
     <br>
-    triple single quotes for multiline
+    Double quotes are permitted for strings
     <br>
-    strings and docstrings, and <code>#</code> for comments.
+    containing apostrophes.
+    <br>
+    Use triple single quotes for multiline
+    <br>
+    strings and docstrings.
+    <br>
+    Use <code>#</code> for comments.
     <br>
     Standalone string literals are not comments.
   </p>
   <p>
-    The double-quote prohibition and
+    The machine-generated JSON exemption
     <br>
-    machine-generated JSON exemption
-    <br>
-    remain unchanged.
+    remains unchanged.
   </p>
   <p>
     The original quotation convention may
@@ -197,23 +221,21 @@
     a separate, reviewed and tested code change.
   </p>
   <p>
-    Calculator conversion is complete.
+    The PCEP syntax conversion is complete.
     <br>
     Manual regression testing has passed.
+    <br>
+    All three double-quoted error messages
+    <br>
+    comply with the apostrophe exemption.
   </p>
   <h3>📜Constitutional Exemption📜</h3>
   <p>
-    Double quotes appearing in this README are
+    HTML attributes and educational examples
     <br>
-    used strictly for HTML functionality and
+    in this README are exempt from the
     <br>
-    educational demonstrations of prohibited
-    <br>
-    Python syntax. Their presence does not
-    <br>
-    constitute an endorsement or a violation
-    <br>
-    of the established Union Regulations.
+    League’s Python quotation rules.
   </p>
   <h2>Workplace Inspections
     <br>
@@ -257,45 +279,91 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Interactive registration and invalid-input
+      <td>Registration and input
         <br>
         retries
       </td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Name validation and whitespace normalization</td>
-      <td>✅ Passed</td>
-    </tr>
-    <tr>
-      <td>Case-insensitive duplicate name rejection</td>
-      <td>✅ Passed</td>
-    </tr>
-    <tr>
-      <td>CSV loading and registration persistence</td>
-      <td>✅ Passed</td>
-    </tr>
-    <tr>
-      <td>Missing and completely empty CSV handling</td>
-      <td>✅ Passed</td>
-    </tr>
-    <tr>
-      <td>Incorrect header and column-count rejection</td>
-      <td>✅ Passed</td>
-    </tr>
-    <tr>
-      <td>Invalid and negative stored pinky counts</td>
-      <td>✅ Passed</td>
-    </tr>
-    <tr>
-      <td>Simulated registration write failure</td>
-      <td>✅ Passed</td>
-    </tr>
-    <tr>
-      <td>Successful registration after CSV validation
+      <td>Name and whitespace
         <br>
-        changes
+        normalization
       </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Case-insensitive duplicate
+        <br>
+        rejection
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>CSV loading and registration
+        <br>
+        persistence
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Missing and empty CSV
+        <br>
+        handling
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>CSV header and columns</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Invalid and negative stored
+        <br>
+        pinky counts
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Simulated registration write
+        <br>
+        failure
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Registration after validation
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Stored duplicate rejection</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Repeated dues reports</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Registration function
+        <br>
+        integration
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Administrator menu and invalid
+        <br>
+        choices
+      </td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Updated dues after registration</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Normal menu exit</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
@@ -309,13 +377,17 @@
     <br>
     pending.
     <br>
-    Duplicate detection compares full names, not
+    Duplicate checks compare full names,
     <br>
-    identities.
+    not member identities.
     <br>
-    Existing CSV names and duplicates are not
+    Stored duplicate names are rejected
     <br>
-    validated.
+    without regard to case. Stored names
+    <br>
+    are not normalized or checked for
+    <br>
+    alphabetic characters.
     <br>
     Header-only files are accepted; other read
     <br>
@@ -324,6 +396,18 @@
     Partial-write recovery and strict CSV
     <br>
     parsing are not implemented.
+    <br>
+    Exceptional rules and monthly assessments
+    <br>
+    are not automated.
+    <br>
+    Registration has no cancel option.
+    <br>
+    Multiple registrations in one session
+    <br>
+    have not yet been tested together.
+    <br>
+    Dues use floating-point arithmetic.
     <br>
     Payment tracking and outstanding balances
     <br>
