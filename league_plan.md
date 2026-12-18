@@ -99,17 +99,18 @@ financial totals remained unchanged at the time of conversion.
 | Rocket Raccoon | 2 |
 | DUM-E | 2 |
 | Groot | 2 |
-| **Total** | **15** |
+| Peter Quill | 2 |
+| **Total** | **17** |
 
 ### Current Collective Dues
 
 | Metric | Total |
 | --- | ---: |
-| Registered members | 9 |
-| Dues-paying members | 8 |
-| Qualifying pinkies | 15 |
-| Monthly dues | $169.50 |
-| Annual dues | $2,034.00 |
+| Registered members | 10 |
+| Dues-paying members | 9 |
+| Qualifying pinkies | 17 |
+| Monthly dues | $192.10 |
+| Annual dues | $2,305.20 |
 
 ## Future Membership Expansion
 
@@ -139,12 +140,12 @@ to the official membership roster.
 
 ### Membership Projection
 
-- Current members: 9
+- Current members: 10
 - Prospective members: 17
-- Projected total membership: 26
-- Minimum projected qualifying pinkies: 51
-- Minimum projected monthly dues: $576.30
-- Minimum projected annual dues: $6,915.60
+- Projected total membership: 27
+- Minimum projected qualifying pinkies: 53
+- Minimum projected monthly dues: $598.90
+- Minimum projected annual dues: $7,186.80
 
 Actual dues may exceed these projections depending
 on qualifying pinky counts on the collection date.
