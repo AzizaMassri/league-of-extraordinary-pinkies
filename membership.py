@@ -2,9 +2,19 @@
 import csv
 import sys
 
+# duplicate member function
+
+def member_exists(members, target):
+    for member in members:
+        if target.lower() == member['name'].lower():
+            return True
+    return False
+
 # Import member data
 
 members = []
+
+# Load and validate stored membership data
 
 try:
     with open('members.csv', newline='') as f:
@@ -22,6 +32,9 @@ try:
             if member['pinkies'] < 0:
                 print('Members cannot have negative pinkies!! Fix your csv file')
                 sys.exit(1)
+            if member_exists(members, member['name']):
+                print('Your data has a duplicate member.')
+                sys.exit(1)
             members.append(member)
 except FileNotFoundError:
     print("President Loki, you've lost your members")
@@ -38,11 +51,7 @@ while True:
     try:
         new_member_name = input('Enter member name: ').split()
         new_member_name = ' '.join(new_member_name)
-        duplicate_found = False
-        for member in members:
-            if new_member_name.lower() == member['name'].lower():
-                duplicate_found = True
-                break
+        duplicate_found = member_exists(members, new_member_name)
         if duplicate_found == True:
             print('Member already exists.')
             continue
