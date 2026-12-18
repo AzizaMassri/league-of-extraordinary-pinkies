@@ -2,9 +2,76 @@
 import csv
 import sys
 
+# duplicate member function
+
+def member_exists(members, target):
+    for member in members:
+        if target.lower() == member['name'].lower():
+            return True
+    return False
+
+# Dues calculation function
+
+def display_dues(members):
+    pinky_price_month = 11.3
+    total_monthly_dues = 0
+
+    for member in members:
+        if member['pinkies'] == 0:
+            continue
+        member_price_month = member['pinkies'] * pinky_price_month
+        print(f'{member['name']}, You owe a ${member_price_month:.2f} monthly due.')
+        annual_dues = member_price_month * 12
+        print(f'You owe ${annual_dues:.2f} per year')
+        total_monthly_dues += member_price_month
+
+    total_annual_dues = total_monthly_dues * 12
+
+    print(f'Total monthly Dues: ${total_monthly_dues:.2f}')
+    print(f'Total annual Dues: ${total_annual_dues:.2f}')
+
+# Member registration function and member validation
+
+def register_member(members):
+    while True:
+        try:
+            new_member_name = input('Enter member name: ').split()
+            new_member_name = ' '.join(new_member_name)
+            duplicate_found = member_exists(members, new_member_name)
+            if duplicate_found == True:
+                print('Member already exists.')
+                continue
+            if len(new_member_name) == 0:
+                print('Even Groot has a name. Try again.')
+                continue
+            letter_count = 0
+            for char in new_member_name:
+                if char.isalpha():
+                    letter_count += 1
+            if letter_count < 1:
+                print('The TVA requires at least one letter.')
+                continue
+            new_member_pinkies = int(input('Enter qualifying pinky count: '))
+            if new_member_pinkies < 0:
+                print('Members cannot have negative pinkies!')
+                continue
+            with open('members.csv', 'a', newline ='') as f:
+                writer = csv.writer(f)
+                writer.writerow([new_member_name, new_member_pinkies])
+            new_member = {'name': new_member_name, 'pinkies': new_member_pinkies}
+            members.append(new_member)
+            break
+        except ValueError:
+            print('Please enter a whole number.\ni.e. 2 not two or 2.0')
+        except OSError:
+            print('The multiverse is collapsing, cannot add new member.')
+            sys.exit(1)
+
 # Import member data
 
 members = []
+
+# Load and validate stored membership data
 
 try:
     with open('members.csv', newline='') as f:
@@ -22,6 +89,9 @@ try:
             if member['pinkies'] < 0:
                 print('Members cannot have negative pinkies!! Fix your csv file')
                 sys.exit(1)
+            if member_exists(members, member['name']):
+                print('Your data has a duplicate member.')
+                sys.exit(1)
             members.append(member)
 except FileNotFoundError:
     print("President Loki, you've lost your members")
@@ -33,62 +103,27 @@ except StopIteration:
     print('Thanos snapped on your membership data, find your missing members.')
     sys.exit(1)
 
-# Register new members and retry invalid input
+# Admin Panel to display dues and add new members
+
 while True:
-    try:
-        new_member_name = input('Enter member name: ').split()
-        new_member_name = ' '.join(new_member_name)
-        duplicate_found = False
-        for member in members:
-            if new_member_name.lower() == member['name'].lower():
-                duplicate_found = True
-                break
-        if duplicate_found == True:
-            print('Member already exists.')
-            continue
-        if len(new_member_name) == 0:
-            print('Even Groot has a name. Try again.')
-            continue
-        letter_count = 0
-        for char in new_member_name:
-            if char.isalpha():
-                letter_count += 1
-        if letter_count < 1:
-            print('The TVA requires at least one letter.')
-            continue
-        new_member_pinkies = int(input('Enter qualifying pinky count: '))
-        if new_member_pinkies < 0:
-            print('Members cannot have negative pinkies!')
-            continue
-        with open('members.csv', 'a', newline ='') as f:
-            writer = csv.writer(f)
-            writer.writerow([new_member_name, new_member_pinkies]) 
-        new_member = {'name': new_member_name, 'pinkies': new_member_pinkies}
-        members.append(new_member)
+
+    option_1 = '1. View member dues'
+    option_2 = '2. Register a new member'
+    option_3 = '3. Exit'
+
+    print(option_1)
+    print(option_2)
+    print(option_3)
+    choice = input('Select an option: ')
+
+    if choice == '1':
+        display_dues(members)
+    elif choice == '2':
+        register_member(members)
+        display_dues(members)
+    elif choice == '3':
         break
-    except ValueError:
-        print('Please enter a whole number.\ni.e. 2 not two or 2.0')
-    except OSError:
-        print('The multiverse is collapsing, cannot add new member.')
-        sys.exit(1)
-
-# Calculate member dues
-
-pinky_price_month = 11.3
-total_monthly_dues = 0
-
-for member in members:
-    if member['pinkies'] == 0:
-        continue
-    member_price_month = member['pinkies'] * pinky_price_month
-    print(f'{member['name']}, You owe a ${member_price_month:.2f} monthly due.')
-    annual_dues = member_price_month * 12
-    print(f'You owe ${annual_dues:.2f} per year')
-    total_monthly_dues += member_price_month
-    
-total_annual_dues = total_monthly_dues * 12
-
-print(f'Total monthly Dues: ${total_monthly_dues:.2f}')
-print(f'Total annual Dues: ${total_annual_dues:.2f}')
+    else:
+        print("You've made an invalid selection.")
 
 
