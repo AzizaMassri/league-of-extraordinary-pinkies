@@ -103,12 +103,27 @@ except StopIteration:
     print('Thanos snapped on your membership data, find your missing members.')
     sys.exit(1)
 
-# Register new members
+# Admin Panel to display dues and add new members
 
-register_member(members)
+while True:
 
-# Calculate member dues
+    option_1 = '1. View member dues'
+    option_2 = '2. Register a new member'
+    option_3 = '3. Exit'
 
-display_dues(members)
+    print(option_1)
+    print(option_2)
+    print(option_3)
+    choice = input('Select an option: ')
+
+    if choice == '1':
+        display_dues(members)
+    elif choice == '2':
+        register_member(members)
+        display_dues(members)
+    elif choice == '3':
+        break
+    else:
+        print("You've made an invalid selection.")
 
 
