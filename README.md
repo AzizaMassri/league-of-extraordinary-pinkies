@@ -22,6 +22,7 @@
         <p>&bull; Director of QA: Rocket Raccoon 🦝</p>
         <p>&bull; Director of Ed: Professor Hank Pym 🎓</p>
         <p>&bull; Director of R&D: Dr. Hank Pym 🔬</p>
+        <p>&bull; Director of Glorious Mixtapes: Peter Quill 🎧</p>
         <p>&bull; Temporary Infrastructure: DUM-E 🤖</p>
       </td>
     </tr>
@@ -56,6 +57,41 @@
           Burdened with glorious playlists. 🐊
         </p>
       </td>
+    </tr>
+  </table>
+  <h3>Official Development Rituals</h3>
+  <table>
+    <tr>
+      <th>Occasion</th>
+      <th>Official song</th>
+    </tr>
+    <tr>
+      <td>Git push</td>
+      <td>Push It<br><sub>Salt-N-Pepa</sub></td>
+    </tr>
+    <tr>
+      <td>Code deletion</td>
+      <td>Bye Bye Bye<br><sub>NSYNC</sub></td>
+    </tr>
+    <tr>
+      <td>Dictionary construction</td>
+      <td>Hard Times<br><sub>Paramore</sub></td>
+    </tr>
+    <tr>
+      <td>Jeff's pull requests</td>
+      <td>Jaws Theme<br><sub>John Williams</sub></td>
+    </tr>
+    <tr>
+      <td>Late-night coding</td>
+      <td>Dracula<br><sub>Tame Impala &amp; JENNIE</sub></td>
+    </tr>
+    <tr>
+      <td>Architectural decisions</td>
+      <td>I Want It That Way<br><sub>Backstreet Boys</sub></td>
+    </tr>
+    <tr>
+      <td><code>break</code> statements</td>
+      <td>Break Stuff<br><sub>Limp Bizkit</sub></td>
     </tr>
   </table>
   <h2>Union Constitution
