@@ -12,21 +12,30 @@ def member_exists(members, target):
 
 # Dues calculation function
 
-def display_dues(members):
+def calculate_dues(members):
     pinky_price_month = 11.3
     total_monthly_dues = 0
+    results = []
 
     for member in members:
         if member['pinkies'] == 0:
             continue
         member_price_month = member['pinkies'] * pinky_price_month
-        print(f'{member['name']}, You owe a ${member_price_month:.2f} monthly due.')
         annual_dues = member_price_month * 12
-        print(f'You owe ${annual_dues:.2f} per year')
         total_monthly_dues += member_price_month
+        results.append((member['name'], member_price_month, annual_dues))
 
     total_annual_dues = total_monthly_dues * 12
 
+    return results, total_monthly_dues, total_annual_dues
+
+# Dues display function
+
+def display_dues(members):
+    results, total_monthly_dues, total_annual_dues = calculate_dues(members)
+    for member_name, member_price_month, annual_dues in results:
+        print(f'{member_name}, You owe a ${member_price_month:.2f} monthly due.')
+        print(f'You owe ${annual_dues:.2f} per year')
     print(f'Total monthly Dues: ${total_monthly_dues:.2f}')
     print(f'Total annual Dues: ${total_annual_dues:.2f}')
 
