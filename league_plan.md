@@ -15,11 +15,11 @@ to the bit.
 ## Established Business Rules
 
 - Monthly dues are $11.30 per qualifying pinky, inspired
-  by Loki's TVA designation, L1130.
+  by Loki's TVA designation (L1130).
 - Projected annual dues are $135.60 per currently
   assessed qualifying pinky.
-- Annual dues projections are estimates, not fixed
-  annual payment obligations.
+- Projected annual dues are estimates, not fixed
+  payment obligations.
 - No discounts apply. Members pay according to their
   qualifying pinky count.
 - A qualifying pinky is the outermost digit on each hand
@@ -32,11 +32,10 @@ to the bit.
 - Triple single quotes are the official League string
   syntax. Single-quoted delimiters are also permitted.
 - Double-quoted string delimiters are prohibited in
-  human-authored League Python code, except under the
-  temporary PCEP exemption.
+  human-authored League Python code.
 - Machine-generated JSON is exempt from quotation
   restrictions.
-- Registration names must contain at least one alphabetic
+- Names entered during registration must contain at least one alphabetic
   character. Leading, trailing, and repeated internal
   whitespace is normalized.
 - Duplicate full names are rejected without regard to case
@@ -45,46 +44,41 @@ to the bit.
   Distinct names may represent distinct variants; identity
   verification is not implemented.
 - Pinky counts must be non-negative integers.
-- Invalid interactive input is retried. Detected invalid
-  stored data or registration filesystem errors terminate
-  the program rather than proceeding with dues calculations.
+- Invalid interactive input is rejected, and the user is
+  prompted to try again. Detected invalid stored data or
+  registration file system errors cause the program to
+  terminate rather than proceed with dues calculations.
 - League policy requires qualifying pinky counts to be assessed
   on the 11th of every month, the official dues collection date.
   This schedule is not yet automated.
 
 These are fictional business rules.
 
-### Temporary PCEP Constitutional Exemption
+### PCEP Constitutional Exemption — Retired
 
-During PCEP preparation, the official triple-quote preference
-is temporarily suspended. Ordinary single-quoted strings are
-preferred for single-line string literals. Double quotes are
-permitted for strings containing apostrophes. Triple single quotes
-are reserved for multiline strings and docstrings. Actual
-comments use `#`, not standalone string literals.
+The temporary quotation exemption used during PCEP preparation
+ended following successful certification on December 28, 2026.
+The original League quotation convention has been restored in
+`membership.py` (commit `c531ce6`).
 
+The conversion preserved string values, f-string expressions,
+apostrophes and empty strings. Source review and manual regression
+testing revealed no unintended behavioral changes. All eight
+planned file-related error tests produced the expected messages.
+Not every error exit code was independently verified.
+
+Use `#` for comments; standalone string literals are not comments.
 The machine-generated JSON exemption remains unchanged.
-
-After PCEP certification, the League's original quotation
-convention may be reinstated through a separate, reviewed
-code change. Use Find and Replace with preview rather than
-an unrestricted replacement of every single quote, and test
-that membership program behavior remains unchanged.
-
-The PCEP syntax conversion is complete. Manual
-regression testing confirmed that payment notices and
-financial totals remained unchanged at the time of conversion.
 
 ## Development Environment
 
 - Python 3.12 or later is required for the current
   f-string quotation syntax.
-- Python 3.15.3 is the currently tested version.
+- Python 3.15.3 is the version used for testing.
 - VS Code is used for development and debugging.
 - PowerShell is used for terminal operations.
 - Git and GitHub are used for version control.
-- Local VS Code settings are intended to remain
-  outside version control.
+- Local VS Code settings should remain outside version control.
 
 ## Current Membership
 
@@ -100,17 +94,18 @@ financial totals remained unchanged at the time of conversion.
 | DUM-E | 2 |
 | Groot | 2 |
 | Peter Quill | 2 |
-| **Total** | **17** |
+| Scott Lang | 2 |
+| **Total** | **19** |
 
 ### Current Collective Dues
 
 | Metric | Total |
 | --- | ---: |
-| Registered members | 10 |
-| Dues-paying members | 9 |
-| Qualifying pinkies | 17 |
-| Monthly dues | $192.10 |
-| Annual dues | $2,305.20 |
+| Registered members | 11 |
+| Dues-paying members | 10 |
+| Qualifying pinkies | 19 |
+| Monthly dues | $214.70 |
+| Annual dues | $2,576.40 |
 
 ## Future Membership Expansion
 
@@ -140,19 +135,19 @@ to the official membership roster.
 
 ### Membership Projection
 
-- Current members: 10
+- Current members: 11
 - Prospective members: 17
-- Projected total membership: 27
-- Minimum projected qualifying pinkies: 53
-- Minimum projected monthly dues: $598.90
-- Minimum projected annual dues: $7,186.80
+- Projected total membership: 28
+- Minimum projected qualifying pinkies: 55
+- Minimum projected monthly dues: $621.50
+- Minimum projected annual dues: $7,458.00
 
 Actual dues may exceed these projections depending
 on qualifying pinky counts on the collection date.
 
 ### Exceptional Membership Cases
 
-- Doctor Octopus qualifies for six pinkies, including
+- Doctor Octopus qualifies for six pinkies, including those on
   his mechanical appendages.
 - Miek has zero qualifying pinkies and is exempt
   from dues.
@@ -161,14 +156,14 @@ on qualifying pinky counts on the collection date.
   pinkies. Additional qualifying pinkies present on
   the dues collection date incur additional dues.
 - Multiple Man incurs dues for all qualifying pinkies
-  across his bodies present on the dues collection date.
+  on all of his bodies present on the dues collection date.
 - Thanos is prohibited from snapping during
   union meetings.
 
 ### Constitutional Amendment
 
 The previous membership ban on Alligator Loki
-is lifted under the following conditions:
+has been lifted under the following conditions:
 
 - Fenris Gator retains exclusive status as the
   official union mascot.
@@ -192,7 +187,7 @@ is lifted under the following conditions:
   ensure accurate financial calculations?
 - What longer-term storage and recovery strategy is appropriate?
 - How should quotation compliance be enforced
-  automatically after PCEP certification?
+  automatically?
 
 ## Inputs, Steps, and Outputs
 
@@ -210,10 +205,12 @@ is lifted under the following conditions:
   Invalid selections return to the menu. Registration normalizes
   and validates names, rejects duplicates and validates counts
   before appending to CSV and the in-memory list. Reusable
-  functions handle duplicate checks, registration and reporting.
-  Each dues report starts a fresh total and skips exempt members.
-- **Outputs:** Zero or more persistent new membership records
-  per run, validation or file-error messages, individual payment
+  functions handle duplicate checks and registration. `calculate_dues()`
+  returns individual dues records and collective totals without printing;
+  `display_dues()` formats and prints those results. Each calculation
+  starts with a fresh total and skips exempt members.
+- **Outputs:** Zero or more new membership records saved
+  per run, validation or file error messages, individual payment
   notices, and collective monthly and projected annual dues.
 
 ### Planned Functionality
@@ -240,16 +237,20 @@ is lifted under the following conditions:
 | Original roster annual dues | $1,762.80 | Passed |
 | Currency formatting | Two decimal places | Passed |
 | Dictionary refactoring | Correct dues | Passed |
-| Triple-quote compliance | Original convention | Suspended |
+| Triple-quote compliance | Original convention restored | Passed (source review) |
 | PCEP syntax conversion | Temporary quotation exemption | Passed (source review) |
 | Regression testing | Output unchanged | Passed |
+| Separate dues calculation and presentation | Correct individual and collective totals | Passed (manual integration testing) |
+| Restored quotation convention | Normal operation, validation and file-error messages unchanged | Passed |
+| Read-only CSV write destination | Registration error message | Passed |
+| Official roster after restoration | $192.10 monthly / $2,305.20 annually | Passed |
 | Six qualifying pinkies | $67.80 monthly / $813.60 annually | Passed |
 | Valid registration | Member record created | Passed |
 | Invalid or negative interactive pinky count | Rejected and retried | Passed |
 | Empty, whitespace-only, numeric or punctuation-only name | Rejected | Passed |
 | Name with letters and digits | Accepted | Passed |
 | Name whitespace normalization | Normalized | Passed |
-| Duplicate name, case and whitespace variants | Rejected | Passed |
+| Duplicate names, including case and whitespace variants | Rejected | Passed |
 | CSV loading | Existing records loaded | Passed |
 | CSV append | Existing records preserved; new row saved | Passed |
 | Missing CSV | Error and termination | Passed |
@@ -268,17 +269,23 @@ is lifted under the following conditions:
 | Register Cosmo through menu | Row saved; $395.50 monthly / $4,746.00 annually | Passed |
 | View updated dues independently | Updated totals preserved | Passed |
 | Menu exit | Normal termination | Passed |
+| Official registration of Scott Lang | Record persists; $214.70 monthly / $2,576.40 annually | Passed |
 
 The CSV and registration experiments used temporary test data.
-The latest test roster contains 18 members and 35 qualifying
-pinkies. It is not the official membership roster.
+The latest test roster contains 21 members and 41 qualifying
+pinkies, with $463.30 monthly and $5,559.60 projected annual dues.
+Tony Stark, Scott Lang and Mystique were registered experimentally.
+Scott’s registration persisted after the program restarted.
+Doom’s attempted registration triggered the write error handler
+because the test CSV was read-only.
+This is not the official membership roster.
 
-The original quotation convention was verified before
-its temporary suspension. Earlier syntax testing covered
-the string literals and f-strings.
-All three double-quoted error messages contain apostrophes
-and comply with the temporary exemption. Source review
-confirmed this; no Python changes were required.
+The original quotation convention is now restored. Source review
+confirmed that all three apostrophe-containing error messages
+retain their original contents. Manual regression tests exercised
+startup, dues reporting, registration, persistence, input validation
+and all eight planned file-related error paths. Exit codes were
+not independently confirmed for every error path.
 
 Docstrings are not currently used by the membership program.
 
@@ -330,31 +337,37 @@ are finalized.
   ✅ Define exceptional membership rules.<br>
   ✅ Establish monthly assessment and annual dues
   projection policies.<br>
-  ✅ Rename calculator.py to membership.py to reflect
+  ✅ Rename `calculator.py` to `membership.py` to reflect
   expanded membership management functionality.<br>
   ✅ Extract reusable duplicate detection and validate stored duplicates.<br>
   ✅ Extract reusable dues reporting and registration functions.<br>
-  ✅ Implement and manually test the administrator menu.
+  ✅ Implement and manually test the administrator menu.<br>
+  ✅ Separate dues calculations from presentation.<br>
+  ✅ Complete PCEP certification.<br>
+  ✅ Restore the official triple-quote convention.<br>
+  ✅ Complete manual regression testing after restoration.<br>
+  ✅ Complete official registration and persistence testing for Scott Lang.
 
 The membership program loads dictionaries from `members.csv`
 and allows dues reporting without registration. Each successful
 registration saves one validated record; the menu allows
-additional operations before exit. The repository includes the official roster, so a fresh clone
-can run without manually creating a CSV.
-Local roster changes require a separate Git commit and push to
-be published. Only fictional membership data belongs in the
+additional operations before exit. The repository includes the
+official roster, so the program can run from a fresh clone
+without requiring the user to create a CSV file.
+Publishing local roster changes requires a separate Git commit
+and push. Only fictional membership data belongs in the
 public CSV.
 
 ### Known Limitations
 
 - Stored duplicate full names are rejected case-insensitively,
   but stored names are not normalized or checked for alphabetic characters.
-- Registration cannot be cancelled back to the menu.
+- Registration cannot be canceled to return to the menu.
 - Exceptional rules and monthly assessments are not automated.
 - Dues calculations currently use floating-point values.
 - Full-name comparison does not establish member identity.
 - A header-only CSV is accepted; its intended policy is unresolved.
-- Read errors other than a missing file may be unhandled.
+- File read errors other than `FileNotFoundError` may be unhandled.
 - Strict CSV parsing and partial-write recovery are not implemented.
 - Automated tests, payment tracking and outstanding balances
   are not implemented.
@@ -374,10 +387,12 @@ public CSV.
 - [✔] Implement an interactive administrator menu.
 - [✖] Evaluate monetary precision and representation.
 - [✖] Develop automated dues calculation tests.
-- [✖] Review reinstatement of the original quotation
-  convention after PCEP certification.
-- [✖] Develop an automated quotation compliance
-  checker after PCEP certification.
+- [✔] Separate dues calculations from presentation.
+- [✔] Restore the original quotation convention after PCEP certification.
+- [✖] Extract CSV loading into a reusable function after initial
+  automated dues tests.
+- [✖] Gradually separate registration responsibilities.
+- [✖] Develop an automated quotation compliance checker.
 - [✖] Integrate automated checks into GitHub workflows.
 - [✔] Implement persistent membership data storage using CSV.
 - [✖] Improve stored-data validation and file recovery.

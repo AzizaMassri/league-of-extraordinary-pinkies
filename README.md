@@ -3,7 +3,7 @@
   <figure>
     <img width="300" alt="Fenris tail wag" src="./assets/fenris-tail-wag.gif" />
     <br>
-    <figcaption>A gif of Fenris wagging his tail</figcaption>
+    <figcaption>A GIF of Fenris wagging his tail</figcaption>
   </figure>
   <h2>Union Administration
     <br>
@@ -22,7 +22,7 @@
         <p>&bull; Director of QA: Rocket Raccoon 🦝</p>
         <p>&bull; Director of Ed: Professor Hank Pym 🎓</p>
         <p>&bull; Director of R&D: Dr. Hank Pym 🔬</p>
-        <p>&bull; Director of Glorious Mixtapes: Peter Quill 🎧</p>
+        <p>&bull; Director of Glorious Mixtapes:<br>Peter Quill 🎧</p>
         <p>&bull; Temporary Infrastructure: DUM-E 🤖</p>
       </td>
     </tr>
@@ -36,7 +36,7 @@
       <td>
         <p>&bull; Motto: Burdened with glorious shortcuts</p>
         <p>&bull; Rallying cry: Power to the Pinkies!</p>
-        <p>&bull; Official syntax: <code>''' '''</code> (suspended)</p>
+        <p>&bull; Official syntax: <code>''' '''</code></p>
         <p>&bull; Anthem: Fight for Your Right to Pinkies</p>
       </td>
     </tr>
@@ -120,7 +120,9 @@
     <br>
     validation.
     <br>
-    Reusable registration and dues functions.
+    Reusable registration and duplicate checks.
+    <br>
+    Separate dues calculation and reporting.
     <br>
     Interactive administrator menu.
     <br>
@@ -132,15 +134,15 @@
     <br>
     <code>members.csv</code>.
     <br>
-    CSV structure validation and file-error
+    CSV structure validation and
     <br>
-    handling.
+    file error handling.
     <br>
     No payment notices for exempt members.
     <br>
-    Lots of these bad boys <code>''' '''</code>
+    Lots of these bad boys: <code>''' '''</code>
     <br>
-    (currently on educational leave).
+    PP Power restored!
   </p>
   <h2>Joining the League
     <br>
@@ -149,7 +151,7 @@
   <p>
     Requires Python 3.12 or later.
     <br>
-    Tested using Python 3.15.3.
+    Tested with Python 3.15.3.
   </p>
   <p>
     Clone the repository locally and run the
@@ -180,7 +182,7 @@
   <p>
     To register, enter a member name and
     <br>
-    a non-negative whole-number pinky count.
+    a non-negative integer pinky count.
     <br>
     Names must contain at least one letter;
     <br>
@@ -199,7 +201,7 @@
     <br>
     Keep the CSV in the project directory.
     <br>
-    Registrations modify the local tracked CSV;
+    Registrations modify the tracked local CSV;
     <br>
     publishing roster changes requires a
     <br>
@@ -218,54 +220,33 @@
     <br>
     Ordinary single quotes are permitted.
     <br>
-    Double-quoted Python delimiters are banned
+    Double-quoted string delimiters are banned
     <br>
-    except under the temporary exemption.
-  </p>
-  <h3>
-    📜 Temporary PCEP 📜
+    in human-authored Python code.
     <br>
-    Constitutional Exemption
-  </h3>
-  <p>
-    During PCEP preparation, prefer ordinary
-    <br>
-    single quotes for single-line strings.
-    <br>
-    Double quotes are permitted for strings
-    <br>
-    containing apostrophes.
-    <br>
-    Use triple single quotes for multiline
-    <br>
-    strings and docstrings.
+    Machine-generated JSON is exempt.
     <br>
     Use <code>#</code> for comments.
     <br>
     Standalone string literals are not comments.
   </p>
+  <h3>
+    📜 PCEP Exemption Retired 📜
+  </h3>
   <p>
-    The machine-generated JSON exemption
+    PCEP certification has been earned.
     <br>
-    remains unchanged.
-  </p>
-  <p>
-    The original quotation convention may
-    <br>
-    be reinstated after certification through
-    <br>
-    a separate, reviewed and tested code change.
-  </p>
-  <p>
-    The PCEP syntax conversion is complete.
+    Official League syntax has been restored.
     <br>
     Manual regression testing has passed.
     <br>
-    All three double-quoted error messages
+    All eight planned file error tests
     <br>
-    comply with the apostrophe exemption.
+    produced the expected messages.
+    <br>
+    Power to the Pinkies!
   </p>
-  <h3>📜Constitutional Exemption📜</h3>
+  <h3>📜 Constitutional Exemption 📜</h3>
   <p>
     HTML attributes and educational examples
     <br>
@@ -304,11 +285,18 @@
     </tr>
     <tr>
       <td>Triple-quote compliance</td>
-      <td>⏸️ Suspended</td>
+      <td>✅ Restored</td>
     </tr>
     <tr>
-      <td>PCEP syntax conversion</td>
+      <td>League syntax restoration</td>
       <td>✅ Complete</td>
+    </tr>
+    <tr>
+      <td>Separation of dues calculation
+        <br>
+        and presentation
+      </td>
+      <td>✅ Passed</td>
     </tr>
     <tr>
       <td>Manual regression testing</td>
@@ -322,7 +310,7 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Name and whitespace
+      <td>Name whitespace
         <br>
         normalization
       </td>
@@ -388,9 +376,9 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Administrator menu and invalid
+      <td>Administrator menu and
         <br>
-        choices
+        invalid choice handling
       </td>
       <td>✅ Passed</td>
     </tr>
@@ -405,6 +393,13 @@
     <tr>
       <td>Automated testing</td>
       <td>⏳ Pending</td>
+    </tr>
+    <tr>
+      <td>Official membership registration
+        <br>
+        and persistence
+      </td>
+      <td>✅ Passed</td>
     </tr>
   </table>
   <h3>Outstanding TVA Investigations</h3>
@@ -439,9 +434,9 @@
     <br>
     Registration has no cancel option.
     <br>
-    Multiple registrations in one session
+    Multiple registrations in a single
     <br>
-    have not yet been tested together.
+    session have not yet been tested.
     <br>
     Dues use floating-point arithmetic.
     <br>
@@ -454,13 +449,11 @@
     <sub><code>Contribution guidelines</code></sub>
   </h2>
   <p>
-    Follow the temporary PCEP Constitutional
+    Follow the official League quotation
     <br>
-    Exemption during certification preparation.
+    convention in human-authored Python code.
     <br>
-    After certification, the original League
-    <br>
-    quotation convention may return.
+    Review and test changes before pushing.
     <br>
     Power to the Pinkies!
   </p>
