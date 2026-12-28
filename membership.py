@@ -6,7 +6,7 @@ import sys
 
 def member_exists(members, target):
     for member in members:
-        if target.lower() == member['name'].lower():
+        if target.lower() == member['''name'''].lower():
             return True
     return False
 
@@ -18,12 +18,12 @@ def calculate_dues(members):
     results = []
 
     for member in members:
-        if member['pinkies'] == 0:
+        if member['''pinkies'''] == 0:
             continue
-        member_price_month = member['pinkies'] * pinky_price_month
+        member_price_month = member['''pinkies'''] * pinky_price_month
         annual_dues = member_price_month * 12
         total_monthly_dues += member_price_month
-        results.append((member['name'], member_price_month, annual_dues))
+        results.append((member['''name'''], member_price_month, annual_dues))
 
     total_annual_dues = total_monthly_dues * 12
 
@@ -34,46 +34,46 @@ def calculate_dues(members):
 def display_dues(members):
     results, total_monthly_dues, total_annual_dues = calculate_dues(members)
     for member_name, member_price_month, annual_dues in results:
-        print(f'{member_name}, You owe a ${member_price_month:.2f} monthly due.')
-        print(f'You owe ${annual_dues:.2f} per year')
-    print(f'Total monthly Dues: ${total_monthly_dues:.2f}')
-    print(f'Total annual Dues: ${total_annual_dues:.2f}')
+        print(f'''{member_name}, You owe a ${member_price_month:.2f} monthly due.''')
+        print(f'''You owe ${annual_dues:.2f} per year''')
+    print(f'''Total monthly Dues: ${total_monthly_dues:.2f}''')
+    print(f'''Total annual Dues: ${total_annual_dues:.2f}''')
 
 # Member registration function and member validation
 
 def register_member(members):
     while True:
         try:
-            new_member_name = input('Enter member name: ').split()
-            new_member_name = ' '.join(new_member_name)
+            new_member_name = input('''Enter member name: ''').split()
+            new_member_name = ''' '''.join(new_member_name)
             duplicate_found = member_exists(members, new_member_name)
             if duplicate_found == True:
-                print('Member already exists.')
+                print('''Member already exists.''')
                 continue
             if len(new_member_name) == 0:
-                print('Even Groot has a name. Try again.')
+                print('''Even Groot has a name. Try again.''')
                 continue
             letter_count = 0
             for char in new_member_name:
                 if char.isalpha():
                     letter_count += 1
             if letter_count < 1:
-                print('The TVA requires at least one letter.')
+                print('''The TVA requires at least one letter.''')
                 continue
-            new_member_pinkies = int(input('Enter qualifying pinky count: '))
+            new_member_pinkies = int(input('''Enter qualifying pinky count: '''))
             if new_member_pinkies < 0:
-                print('Members cannot have negative pinkies!')
+                print('''Members cannot have negative pinkies!''')
                 continue
-            with open('members.csv', 'a', newline ='') as f:
+            with open('''members.csv''', '''a''', newline ='''''') as f:
                 writer = csv.writer(f)
                 writer.writerow([new_member_name, new_member_pinkies])
-            new_member = {'name': new_member_name, 'pinkies': new_member_pinkies}
+            new_member = {'''name''': new_member_name, '''pinkies''': new_member_pinkies}
             members.append(new_member)
             break
         except ValueError:
-            print('Please enter a whole number.\ni.e. 2 not two or 2.0')
+            print('''Please enter a whole number.\ni.e. 2 not two or 2.0''')
         except OSError:
-            print('The multiverse is collapsing, cannot add new member.')
+            print('''The multiverse is collapsing, cannot add new member.''')
             sys.exit(1)
 
 # Import member data
@@ -83,56 +83,56 @@ members = []
 # Load and validate stored membership data
 
 try:
-    with open('members.csv', newline='') as f:
+    with open('''members.csv''', newline='''''') as f:
         reader = csv.reader(f)
         header = next(reader)
-        if header != ['name', 'pinkies']:
-            print("Your header isn't correct")
+        if header != ['''name''', '''pinkies''']:
+            print('''Your header isn't correct''')
             sys.exit(1)
         for row in reader:
             number_of_columns = len(row)
             if number_of_columns != 2:
-                print('Your column count is incorrect, oh wise one. Fix your file.')
+                print('''Your column count is incorrect, oh wise one. Fix your file.''')
                 sys.exit(1)
-            member = {'name': row[0], 'pinkies': int(row[1])}
-            if member['pinkies'] < 0:
-                print('Members cannot have negative pinkies!! Fix your csv file')
+            member = {'''name''': row[0], '''pinkies''': int(row[1])}
+            if member['''pinkies'''] < 0:
+                print('''Members cannot have negative pinkies!! Fix your csv file''')
                 sys.exit(1)
-            if member_exists(members, member['name']):
-                print('Your data has a duplicate member.')
+            if member_exists(members, member['''name''']):
+                print('''Your data has a duplicate member.''')
                 sys.exit(1)
             members.append(member)
 except FileNotFoundError:
-    print("President Loki, you've lost your members")
+    print('''President Loki, you've lost your members''')
     sys.exit(1)
 except ValueError:
-    print('Invalid pinky count in membership file. Please correct the file.')
+    print('''Invalid pinky count in membership file. Please correct the file.''')
     sys.exit(1)
 except StopIteration:
-    print('Thanos snapped on your membership data, find your missing members.')
+    print('''Thanos snapped on your membership data, find your missing members.''')
     sys.exit(1)
 
 # Admin Panel to display dues and add new members
 
 while True:
 
-    option_1 = '1. View member dues'
-    option_2 = '2. Register a new member'
-    option_3 = '3. Exit'
+    option_1 = '''1. View member dues'''
+    option_2 = '''2. Register a new member'''
+    option_3 = '''3. Exit'''
 
     print(option_1)
     print(option_2)
     print(option_3)
-    choice = input('Select an option: ')
+    choice = input('''Select an option: ''')
 
-    if choice == '1':
+    if choice == '''1''':
         display_dues(members)
-    elif choice == '2':
+    elif choice == '''2''':
         register_member(members)
         display_dues(members)
-    elif choice == '3':
+    elif choice == '''3''':
         break
     else:
-        print("You've made an invalid selection.")
+        print('''You've made an invalid selection.''')
 
 
