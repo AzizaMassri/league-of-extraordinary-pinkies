@@ -94,17 +94,18 @@ The machine-generated JSON exemption remains unchanged.
 | DUM-E | 2 |
 | Groot | 2 |
 | Peter Quill | 2 |
-| **Total** | **17** |
+| Scott Lang | 2 |
+| **Total** | **19** |
 
 ### Current Collective Dues
 
 | Metric | Total |
 | --- | ---: |
-| Registered members | 10 |
-| Dues-paying members | 9 |
-| Qualifying pinkies | 17 |
-| Monthly dues | $192.10 |
-| Annual dues | $2,305.20 |
+| Registered members | 11 |
+| Dues-paying members | 10 |
+| Qualifying pinkies | 19 |
+| Monthly dues | $214.70 |
+| Annual dues | $2,576.40 |
 
 ## Future Membership Expansion
 
@@ -134,12 +135,12 @@ to the official membership roster.
 
 ### Membership Projection
 
-- Current members: 10
+- Current members: 11
 - Prospective members: 17
-- Projected total membership: 27
-- Minimum projected qualifying pinkies: 53
-- Minimum projected monthly dues: $598.90
-- Minimum projected annual dues: $7,186.80
+- Projected total membership: 28
+- Minimum projected qualifying pinkies: 55
+- Minimum projected monthly dues: $621.50
+- Minimum projected annual dues: $7,458.00
 
 Actual dues may exceed these projections depending
 on qualifying pinky counts on the collection date.
@@ -268,6 +269,7 @@ has been lifted under the following conditions:
 | Register Cosmo through menu | Row saved; $395.50 monthly / $4,746.00 annually | Passed |
 | View updated dues independently | Updated totals preserved | Passed |
 | Menu exit | Normal termination | Passed |
+| Official registration of Scott Lang | Record persists; $214.70 monthly / $2,576.40 annually | Passed |
 
 The CSV and registration experiments used temporary test data.
 The latest test roster contains 21 members and 41 qualifying
@@ -343,7 +345,8 @@ are finalized.
   ✅ Separate dues calculations from presentation.<br>
   ✅ Complete PCEP certification.<br>
   ✅ Restore the official triple-quote convention.<br>
-  ✅ Complete manual regression testing after restoration.
+  ✅ Complete manual regression testing after restoration.<br>
+  ✅ Complete official registration and persistence testing for Scott Lang.
 
 The membership program loads dictionaries from `members.csv`
 and allows dues reporting without registration. Each successful

@@ -394,6 +394,13 @@
       <td>Automated testing</td>
       <td>⏳ Pending</td>
     </tr>
+    <tr>
+      <td>Official membership registration
+        <br>
+        and persistence
+      </td>
+      <td>✅ Passed</td>
+    </tr>
   </table>
   <h3>Outstanding TVA Investigations</h3>
   <p>
