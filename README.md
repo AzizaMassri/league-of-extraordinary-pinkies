@@ -1,7 +1,7 @@
 <div align="center">
   <h1>The League of Extraordinary Pinkies!</h1>
   <figure>
-    <img width="300" alt="Fenris tail wag" src="./assets/fenris-tail-wag.gif" />
+    <img width="300" alt="Fenris wagging his tail" src="./assets/fenris-tail-wag.gif" />
     <br>
     <figcaption>A GIF of Fenris wagging his tail</figcaption>
   </figure>
@@ -14,16 +14,16 @@
       <td>
         <p>&bull; President: Loki Odinson 👑</p>
         <p>&bull; Mascot: Fenris Gator 🐊</p>
-        <p>&bull; Director of PRs: Jeff the Land Shark 🦈</p>
+        <p>&bull; Director of PRs:<br>Jeff the Land Shark 🦈</p>
         <p align="center">
           <sub>Bronze Pull Shark 🦈</sub>
         </p>
         <p>&bull; Secretary: Clippy Jr. 📎</p>
-        <p>&bull; Director of QA: Rocket Raccoon 🦝</p>
-        <p>&bull; Director of Ed: Professor Hank Pym 🎓</p>
-        <p>&bull; Director of R&D: Dr. Hank Pym 🔬</p>
+        <p>&bull; Director of QA:<br>Rocket Raccoon 🦝</p>
+        <p>&bull; Director of Ed:<br>Professor Hank Pym 🎓</p>
+        <p>&bull; Director of R&amp;D:<br>Dr. Hank Pym 🔬</p>
         <p>&bull; Director of Glorious Mixtapes:<br>Peter Quill 🎧</p>
-        <p>&bull; Temporary Infrastructure: DUM-E 🤖</p>
+        <p>&bull; Temporary Infrastructure:<br>DUM-E 🤖</p>
       </td>
     </tr>
   </table>
@@ -34,10 +34,10 @@
   <table>
     <tr>
       <td>
-        <p>&bull; Motto: Burdened with glorious shortcuts</p>
+        <p>&bull; Motto:<br>Burdened with glorious shortcuts</p>
         <p>&bull; Rallying cry: Power to the Pinkies!</p>
         <p>&bull; Official syntax: <code>''' '''</code></p>
-        <p>&bull; Anthem: Fight for Your Right to Pinkies</p>
+        <p>&bull; Anthem:<br>Fight for Your Right to Pinkies</p>
       </td>
     </tr>
   </table>
@@ -74,20 +74,20 @@
       <td>Bye Bye Bye<br><sub>NSYNC</sub></td>
     </tr>
     <tr>
-      <td>Dictionary construction</td>
+      <td>Dictionary<br>construction</td>
       <td>Hard Times<br><sub>Paramore</sub></td>
     </tr>
     <tr>
-      <td>Jeff's pull requests</td>
+      <td>Jeff's pull<br>requests</td>
       <td>Jaws Theme<br><sub>John Williams</sub></td>
     </tr>
     <tr>
-      <td>Late-night coding</td>
-      <td>Dracula<br><sub>Tame Impala &amp; JENNIE</sub></td>
+      <td>Late-night<br>coding</td>
+      <td>Dracula<br><sub>Tame Impala &amp;<br>JENNIE</sub></td>
     </tr>
     <tr>
-      <td>Architectural decisions</td>
-      <td>I Want It That Way<br><sub>Backstreet Boys</sub></td>
+      <td>Architectural<br>decisions</td>
+      <td>I Want It<br>That Way<br><sub>Backstreet Boys</sub></td>
     </tr>
     <tr>
       <td><code>break</code> statements</td>
@@ -110,9 +110,9 @@
     <sub><code>Features</code></sub>
   </h2>
   <p>
-    Individual and collective monthly
+    Monthly and projected annual dues
     <br>
-    and annual dues calculations.
+    for individuals and the entire League.
     <br>
     Dictionary-based membership records.
     <br>
@@ -120,11 +120,19 @@
     <br>
     validation.
     <br>
-    Reusable registration and duplicate checks.
+    Reusable functions for CSV loading,
     <br>
-    Separate dues calculation and reporting.
+    registration, and duplicate checks.
     <br>
-    Interactive administrator menu.
+    Centralized CSV filename configuration.
+    <br>
+    Separate calculations and presentation.
+    <br>
+    Individual dues and collective statistics
+    <br>
+    in separate reports.
+    <br>
+    Four-option administrator menu.
     <br>
     Case-insensitive duplicate checks
     <br>
@@ -134,9 +142,9 @@
     <br>
     <code>members.csv</code>.
     <br>
-    CSV structure validation and
+    CSV structure and data validation.
     <br>
-    file error handling.
+    Handling of selected file errors.
     <br>
     No payment notices for exempt members.
     <br>
@@ -149,9 +157,9 @@
     <sub><code>Installation instructions</code></sub>
   </h2>
   <p>
-    Requires Python 3.12 or later.
+    Requires Python 3.12 or later
     <br>
-    Tested with Python 3.15.3.
+    for the current f-string syntax.
   </p>
   <p>
     Clone the repository locally and run the
@@ -163,19 +171,21 @@
     <code>python membership.py</code>
   </p>
   <p>
-    The repository includes the initial
+    The repository includes the official
     <br>
     fictional membership roster.
     <br>
     Select an option from the menu:
     <br>
-    1. View member dues
+    1. Register a new member
     <br>
-    2. Register a new member
+    2. View member statistics
     <br>
-    3. Exit
+    3. View member dues
     <br>
-    The menu repeats until you choose Exit.
+    4. Exit
+    <br>
+    Choose Exit to close the program.
     <br>
     Invalid selections are rejected.
   </p>
@@ -186,22 +196,47 @@
     <br>
     Names must contain at least one letter;
     <br>
-    whitespace is normalized.
+    excess whitespace is normalized.
     <br>
-    Invalid input is rejected; try again.
+    Invalid input prompts another attempt.
     <br>
     A successful registration updates
     <br>
     <code>members.csv</code>
     <br>
-    and displays the updated dues totals.
+    and the in-memory roster, then displays
+    <br>
+    both updated reports.
+  </p>
+  <p>
+    The statistics report shows totals for
+    <br>
+    registered and dues-paying members,
+    <br>
+    qualifying pinkies, monthly dues,
+    <br>
+    and projected annual dues.
+    <br>
+    The member dues report shows only
+    <br>
+    individual payment notices.
   </p>
   <p>
     The CSV header must be <code>name,pinkies</code>.
     <br>
     Keep the CSV in the project directory.
     <br>
-    Registrations modify the tracked local CSV;
+    The <code>csv_file</code> variable selects the CSV
+    <br>
+    for loading and registration.
+    <br>
+    Restart the program after changing
+    <br>
+    the CSV filename.
+    <br>
+    With the official CSV selected,
+    <br>
+    registration modifies the tracked file;
     <br>
     publishing roster changes requires a
     <br>
@@ -213,7 +248,7 @@
   </p>
   <h2>Union Regulations
     <br>
-    <sub><code>Coding Standards</code></sub>
+    <sub><code>Coding standards</code></sub>
   </h2>
   <p>
     Official League syntax: <code>''' '''</code>.
@@ -243,6 +278,8 @@
     All eight planned file error tests
     <br>
     produced the expected messages.
+    <br>
+    Not all error exit codes were verified.
     <br>
     Power to the Pinkies!
   </p>
@@ -280,7 +317,7 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Zero-dues notice suppression</td>
+      <td>Zero-dues notice<br>suppression</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
@@ -292,10 +329,7 @@
       <td>✅ Complete</td>
     </tr>
     <tr>
-      <td>Separation of dues calculation
-        <br>
-        and presentation
-      </td>
+      <td>Separation of dues<br>calculation<br>and presentation</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
@@ -310,28 +344,20 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Name whitespace
-        <br>
-        normalization
+      <td>Name whitespace<br>normalization
       </td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Case-insensitive duplicate
-        <br>
-        rejection
-      </td>
+      <td>Case-insensitive<br>duplicate<br>rejection</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>CSV loading and registration
-        <br>
-        persistence
-      </td>
+      <td>CSV loading and<br>registration<br>persistence</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Missing and empty CSV
+      <td>Missing and completely<br>empty CSV
         <br>
         handling
       </td>
@@ -342,30 +368,26 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Invalid and negative stored
+      <td>Non-integer or negative
         <br>
-        pinky counts
+        stored pinky counts
       </td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Simulated registration write
-        <br>
-        failure
-      </td>
+      <td>Simulated registration<br>write<br>failure</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Registration after validation
-      </td>
+      <td>Registration after<br>validation</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Stored duplicate rejection</td>
+      <td>Stored duplicate<br>rejection</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Repeated dues reports</td>
+      <td>Repeated reporting</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
@@ -383,7 +405,7 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
-      <td>Updated dues after registration</td>
+      <td>Updated dues after<br>registration</td>
       <td>✅ Passed</td>
     </tr>
     <tr>
@@ -391,17 +413,83 @@
       <td>✅ Passed</td>
     </tr>
     <tr>
+      <td>Official registration:<br>
+        Scott Lang</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Reusable CSV loading</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Shared CSV filename<br>configuration</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Four-option menu</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Separate dues and<br>statistics<br>reports</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Official and experimental<br>
+        statistics</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Both reports after<br>registration</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Zero-pinky registration</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Registration persistence<br>
+        after restart</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Official roster<br>restoration</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
+      <td>Intentional unpacking<br>of unused values</td>
+      <td>✅ Passed</td>
+    </tr>
+    <tr>
       <td>Automated testing</td>
       <td>⏳ Pending</td>
     </tr>
-    <tr>
-      <td>Official membership registration
-        <br>
-        and persistence
-      </td>
-      <td>✅ Passed</td>
-    </tr>
   </table>
+  <h3>Official Membership Snapshot</h3>
+  <p>
+    Registered members: 11
+    <br>
+    Dues-paying members: 10
+    <br>
+    Qualifying pinkies: 19
+    <br>
+    Monthly dues: $214.70
+    <br>
+    Projected annual dues: $2,576.40
+  </p>
+  <h3>Experimental Membership Snapshot</h3>
+  <p>
+    Registered members: 25
+    <br>
+    Dues-paying members: 22
+    <br>
+    Qualifying pinkies: 47
+    <br>
+    Monthly dues: $531.10
+    <br>
+    Projected annual dues: $6,373.20
+    <br>
+    Experimental data is not official.
+  </p>
   <h3>Outstanding TVA Investigations</h3>
   <p>
     Testing is manual; automated tests are
@@ -420,9 +508,9 @@
     <br>
     alphabetic characters.
     <br>
-    Header-only files are accepted; other read
+    Header-only CSV files are accepted. Some
     <br>
-    errors may be unhandled.
+    other read errors may be unhandled.
     <br>
     Partial-write recovery and strict CSV
     <br>
@@ -432,7 +520,7 @@
     <br>
     are not automated.
     <br>
-    Registration has no cancel option.
+    Registration has no cancellation option.
     <br>
     Multiple registrations in a single
     <br>
@@ -440,9 +528,9 @@
     <br>
     Dues use floating-point arithmetic.
     <br>
-    Payment tracking and outstanding balances
+    Payment tracking and outstanding balance
     <br>
-    remain planned.
+    calculations remain planned.
   </p>
   <h2>Collective Bargaining
     <br>

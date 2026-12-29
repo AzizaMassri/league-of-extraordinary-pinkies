@@ -16,8 +16,7 @@ to the bit.
 
 - Monthly dues are $11.30 per qualifying pinky, inspired
   by Loki's TVA designation (L1130).
-- Projected annual dues are $135.60 per currently
-  assessed qualifying pinky.
+- Projected annual dues are $135.60 per qualifying pinky at the current assessment.
 - Projected annual dues are estimates, not fixed
   payment obligations.
 - No discounts apply. Members pay according to their
@@ -35,9 +34,9 @@ to the bit.
   human-authored League Python code.
 - Machine-generated JSON is exempt from quotation
   restrictions.
-- Names entered during registration must contain at least one alphabetic
-  character. Leading, trailing, and repeated internal
-  whitespace is normalized.
+- Names entered during registration must contain at least one
+  alphabetic character. Leading and trailing whitespace is removed, and internal
+  whitespace is reduced to single spaces.
 - Duplicate full names are rejected without regard to case
   during registration and CSV loading. Stored names are
   not normalized or checked for alphabetic characters.
@@ -45,9 +44,9 @@ to the bit.
   verification is not implemented.
 - Pinky counts must be non-negative integers.
 - Invalid interactive input is rejected, and the user is
-  prompted to try again. Detected invalid stored data or
-  registration file system errors cause the program to
-  terminate rather than proceed with dues calculations.
+  prompted to try again. Detected invalid stored data or registration file-system
+  errors cause the program to terminate rather than continue
+  with dues calculations.
 - League policy requires qualifying pinky counts to be assessed
   on the 11th of every month, the official dues collection date.
   This schedule is not yet automated.
@@ -62,7 +61,7 @@ The original League quotation convention has been restored in
 `membership.py` (commit `c531ce6`).
 
 The conversion preserved string values, f-string expressions,
-apostrophes and empty strings. Source review and manual regression
+apostrophes, and empty strings. Source review and manual regression
 testing revealed no unintended behavioral changes. All eight
 planned file-related error tests produced the expected messages.
 Not every error exit code was independently verified.
@@ -72,9 +71,8 @@ The machine-generated JSON exemption remains unchanged.
 
 ## Development Environment
 
-- Python 3.12 or later is required for the current
-  f-string quotation syntax.
-- Python 3.15.3 is the version used for testing.
+- Python 3.12 or later is required for the current f-string
+  quotation syntax.
 - VS Code is used for development and debugging.
 - PowerShell is used for terminal operations.
 - Git and GitHub are used for version control.
@@ -105,13 +103,14 @@ The machine-generated JSON exemption remains unchanged.
 | Dues-paying members | 10 |
 | Qualifying pinkies | 19 |
 | Monthly dues | $214.70 |
-| Annual dues | $2,576.40 |
+| Projected annual dues | $2,576.40 |
 
 ## Future Membership Expansion
 
-The following prospective members have been approved
-for future registration but have not yet been added
-to the official membership roster.
+The following prospective members are planned for future
+registration but have not yet been added to the official
+membership roster. Administrative appointments do not constitute
+registration. New pinky counts are provisional until assessed.
 
 | Prospective Member | Qualifying Pinkies |
 | --- | ---: |
@@ -132,18 +131,26 @@ to the official membership roster.
 | Spider-Man (Peter Parker) | 2 |
 | Alligator Loki | 2 |
 | Mobius M. Mobius | 2 |
+| Wong | 2 |
+| Madisynn | 2 (provisional) |
+| Miss Minutes | 0 |
+| JARVIS | 0 (provisional) |
+| FRIDAY | 0 (provisional) |
+| Nebula | 2 (provisional) |
 
 ### Membership Projection
 
 - Current members: 11
-- Prospective members: 17
-- Projected total membership: 28
-- Minimum projected qualifying pinkies: 55
-- Minimum projected monthly dues: $621.50
-- Minimum projected annual dues: $7,458.00
+- Prospective members: 23
+- Projected total membership: 34
+- Minimum projected qualifying pinkies: 61
+- Minimum projected monthly dues: $689.30
+- Minimum projected annual dues: $8,271.60
 
-Actual dues may exceed these projections depending
-on qualifying pinky counts on the collection date.
+These estimates assume the provisional counts above and the
+minimum counts for variable membership cases. Actual dues may
+change following assessments on the collection date. Wong and
+Miss Minutes have been registered experimentally, not officially.
 
 ### Exceptional Membership Cases
 
@@ -151,10 +158,10 @@ on qualifying pinky counts on the collection date.
   his mechanical appendages.
 - Miek has zero qualifying pinkies and is exempt
   from dues.
-- Venom incurs dues for one shared physical body.
+- Venom owes dues for one shared physical body.
 - Mystique must pay for a minimum of two qualifying
-  pinkies. Additional qualifying pinkies present on
-  the dues collection date incur additional dues.
+  pinkies. Any additional qualifying pinkies present on the dues
+  collection date are also assessed.
 - Multiple Man incurs dues for all qualifying pinkies
   on all of his bodies present on the dues collection date.
 - Thanos is prohibited from snapping during
@@ -172,11 +179,66 @@ has been lifted under the following conditions:
 - Standard per-pinky dues apply.
 - Biting fellow union members is prohibited.
 
+## Future Union Administration
+
+The following appointments expand the fictional administration.
+They do not change the official membership roster or imply that
+administrative roles, permissions, or departmental software have
+been implemented. Existing administrative positions remain intact.
+
+### Treasury Department
+
+| Member | Position |
+| --- | --- |
+| Wong | Director of the Treasury |
+| JARVIS | Financial Controller |
+| Vision | Chief Financial Auditor |
+| Mobius M. Mobius | Financial Compliance Officer |
+| Nebula | Dues Collection Officer |
+
+The Treasury is intended to oversee the League's finances.
+JARVIS maintains the books, Vision independently verifies the
+figures, Mobius reviews discrepancies and compliance, and Nebula
+oversees dues collection. Wong directs the department.
+
+Possible development directions include:
+
+- Financial reporting and reconciliation of individual dues with
+  collective statistics, including independent calculation checks.
+- Accurate monetary representation, payment records, and accounting.
+- Audit trails, discrepancy reporting, and financial compliance checks.
+- Outstanding balances, overdue notices, and collection reports.
+- A Treasury reporting interface or dashboard when appropriate.
+
+The current statistics report is a starting point, not an audit
+system. Projected dues are not evidence of payments received.
+
+### Other Future Administrative Appointments
+
+| Member | Position | Possible development directions |
+| --- | --- | --- |
+| Madisynn | Director of Events | Event scheduling, calendars, and member notifications |
+| Miss Minutes | Director of Records and Compliance | Recordkeeping, assessment schedules, deadlines, and audit logs |
+| FRIDAY | Proposed Director of IT Operations and Security | Access controls, logging, backups, deployment, and recovery |
+
+Miss Minutes' broader records responsibilities complement Mobius's
+financial compliance role. DUM-E retains his existing Temporary
+Infrastructure position and constitutional immunity.
+
+### Planning Scope
+
+These departmental ideas are exploratory, not finalized software
+requirements. Titles and responsibilities may evolve as development
+continues. No implementation order, architecture, database, web
+framework, permissions model, or delivery deadline has been chosen
+for these departments. Development will proceed incrementally as
+relevant concepts are learned and requirements become clearer.
+
 ## Outstanding Questions
 
 - What additional information should membership
   records contain?
-- How should member identity be verified beyond full-name
+- How should member identities be verified beyond full-name
   comparison?
 - How should monthly pinky assessments be recorded
   and exceptional membership rules enforced?
@@ -193,25 +255,35 @@ has been lifted under the following conditions:
 
 ### Current Implementation
 
-- **Inputs:** The tracked `members.csv` file with `name,pinkies`
-  columns, administrator menu selection, interactive member
-  name and pinky count, and the monthly per-pinky rate.
-- **Steps:** Load CSV rows into membership dictionaries;
-  validate the header, row lengths, pinky counts and duplicate
-  full names. Present a repeating administrator menu:
-  1. View member dues without modifying the CSV.
-  2. Register a member and display updated dues.
-  3. Exit normally.
+- **Inputs:** The membership CSV (configured as `members.csv`),
+  with the header `name,pinkies`; administrator menu selections;
+  interactive member names and pinky counts; and the monthly
+  per-pinky rate.
+- **Steps:** `load_members(csv_file)` reads the CSV, validates its header,
+  row lengths, and pinky counts, rejects duplicate full names,
+  and returns a list of membership dictionaries. A single
+  `csv_file` variable supplies the filename to both loading and
+  registration. The roster is loaded once at startup. The
+  administrator menu repeats until exit:
+  1. Register a new member and display updated individual dues
+     and collective statistics.
+  2. View member statistics without modifying the CSV.
+  3. View individual member dues without modifying the CSV.
+  4. Exit normally.
+
   Invalid selections return to the menu. Registration normalizes
-  and validates names, rejects duplicates and validates counts
-  before appending to CSV and the in-memory list. Reusable
-  functions handle duplicate checks and registration. `calculate_dues()`
-  returns individual dues records and collective totals without printing;
-  `display_dues()` formats and prints those results. Each calculation
-  starts with a fresh total and skips exempt members.
-- **Outputs:** Zero or more new membership records saved
-  per run, validation or file error messages, individual payment
-  notices, and collective monthly and projected annual dues.
+  and validates names, rejects duplicates, and validates counts
+  before appending to the CSV and the in-memory list.
+  `calculate_dues()` returns individual dues records and collective
+  monthly and projected annual totals without printing. It starts
+  with a fresh total and skips members with zero qualifying pinkies.
+  `calculate_stats()` reuses those calculations and returns five
+  collective statistics. `display_dues()` prints individual payment
+  notices; `display_stats()` prints the collective statistics.
+- **Outputs:** Zero or more new membership records saved per run,
+  validation or file error messages, individual payment notices,
+  and collective statistics: counts of registered members, dues-paying
+  members, and qualifying pinkies, plus monthly and projected annual dues.
 
 ### Planned Functionality
 
@@ -221,9 +293,12 @@ has been lifted under the following conditions:
 - **Outputs:** Payment records, outstanding balances, and
   expanded membership management information.
 
+Future departmental functionality may build on these capabilities.
+See Future Union Administration for exploratory directions.
+
 ## Test Cases
 
-### Current Manual Testing
+### Manual Testing History
 
 | Test | Expected Result | Status |
 | --- | --- | --- |
@@ -239,21 +314,21 @@ has been lifted under the following conditions:
 | Dictionary refactoring | Correct dues | Passed |
 | Triple-quote compliance | Original convention restored | Passed (source review) |
 | PCEP syntax conversion | Temporary quotation exemption | Passed (source review) |
-| Regression testing | Output unchanged | Passed |
-| Separate dues calculation and presentation | Correct individual and collective totals | Passed (manual integration testing) |
+| Earlier regression testing | Output unchanged | Passed |
+| Separate dues calculation and presentation (earlier implementation) | Correct individual and collective totals | Passed (manual integration testing) |
 | Restored quotation convention | Normal operation, validation and file-error messages unchanged | Passed |
 | Read-only CSV write destination | Registration error message | Passed |
-| Official roster after restoration | $192.10 monthly / $2,305.20 annually | Passed |
+| Earlier official roster after quotation restoration | $192.10 monthly / $2,305.20 annually | Passed |
 | Six qualifying pinkies | $67.80 monthly / $813.60 annually | Passed |
 | Valid registration | Member record created | Passed |
-| Invalid or negative interactive pinky count | Rejected and retried | Passed |
+| Non-integer or negative interactive pinky count | Rejected and retried | Passed |
 | Empty, whitespace-only, numeric or punctuation-only name | Rejected | Passed |
 | Name with letters and digits | Accepted | Passed |
 | Name whitespace normalization | Normalized | Passed |
-| Duplicate names, including case and whitespace variants | Rejected | Passed |
+| Duplicate registration names, including case and whitespace variants | Rejected | Passed |
 | CSV loading | Existing records loaded | Passed |
 | CSV append | Existing records preserved; new row saved | Passed |
-| Missing CSV | Error and termination | Passed |
+| Missing CSV file | Error and termination | Passed |
 | Completely empty CSV | Error and termination | Passed |
 | Non-integer or negative stored count | Error and termination | Passed |
 | Incorrect header | Error and termination | Passed |
@@ -261,26 +336,46 @@ has been lifted under the following conditions:
 | Missing write destination directory | Error; test roster unchanged | Passed |
 | Earlier successful CSV registration | 13 members, 27 pinkies; $305.10 monthly / $3,661.20 annually | Passed |
 | Stored duplicate name (exact or case variant) | Error and termination | Passed |
-| Repeated standalone dues reports | Identical totals | Passed |
+| Repeated standalone dues reports (earlier implementation) | Identical totals | Passed |
 | Registration function integration | Valid record saved and dues updated | Passed |
-| View dues without registration | $372.90 monthly / $4,474.80 annually | Passed |
-| Repeated menu dues report | Identical totals | Passed |
+| Earlier dues report without registration | $372.90 monthly / $4,474.80 annually | Passed |
+| Repeated menu dues report (earlier implementation) | Identical totals | Passed |
 | Invalid numeric or alphabetic menu choice | Rejected; menu repeats | Passed |
 | Register Cosmo through menu | Row saved; $395.50 monthly / $4,746.00 annually | Passed |
-| View updated dues independently | Updated totals preserved | Passed |
+| Earlier independent dues report | Updated totals preserved | Passed |
 | Menu exit | Normal termination | Passed |
-| Official registration of Scott Lang | Record persists; $214.70 monthly / $2,576.40 annually | Passed |
+| Official registration of Scott Lang | 11 members, 19 pinkies; $214.70 monthly / $2,576.40 annually | Passed |
+| Reusable CSV loading | Valid records loaded; all seven planned loading error cases produce expected messages | Passed |
+| Shared CSV filename configuration | Loading and registration use the selected CSV; records persist after restart | Passed |
+| Reorganized administrator menu | All four options work; invalid selection returns to the menu | Passed |
+| Separate individual dues report | Payment notices only; exempt members omitted | Passed |
+| Official membership statistics | 11 registered, 10 paying, 19 pinkies; $214.70 monthly / $2,576.40 annually | Passed |
+| Repeated experimental statistics reports | Identical results without registration | Passed |
+| Registration of Wong | Both reports update; 24 registered, 22 paying, 47 pinkies; $531.10 monthly / $6,373.20 annually | Passed |
+| Registration of Miss Minutes with zero pinkies | Registered count increases to 25; other statistics unchanged; no payment notice | Passed |
+| Experimental registration persistence | Updated statistics and individual dues remain correct after restart | Passed |
+| Official roster restored after experimental testing | Both reports match the official roster | Passed |
+| Intentional unpacking of unused values in `display_dues()` | Both reports remain correct after replacing unused unpacking targets with `_` | Passed |
 
-The CSV and registration experiments used temporary test data.
-The latest test roster contains 21 members and 41 qualifying
-pinkies, with $463.30 monthly and $5,559.60 projected annual dues.
-Tony Stark, Scott Lang and Mystique were registered experimentally.
-Scott’s registration persisted after the program restarted.
-Doom’s attempted registration triggered the write error handler
-because the test CSV was read-only.
-This is not the official membership roster.
+Except for official registrations, the CSV and registration
+experiments used separate test data.
+At the end of this testing cycle, the experimental roster
+contained 25 registered members, 22 dues-paying members, and
+47 qualifying pinkies, with $531.10 in monthly dues and
+$6,373.20 in projected annual dues.
+Tony Stark, Scott Lang and Mystique were registered experimentally
+in an earlier cycle. Victor Von Doom's earlier registration attempt
+triggered the write error handler because the test CSV was read-only.
+Victor Von Doom was subsequently registered successfully while
+verifying reusable CSV loading. Wade Wilson was registered while
+verifying the shared filename configuration. Wong and Miss Minutes
+were registered while testing the new reporting functions.
+Restart tests confirmed that registration records persisted and
+that both reports reflected the saved data.
+The experimental roster is separate from the official roster;
+Scott Lang has also been registered officially.
 
-The original quotation convention is now restored. Source review
+The original quotation convention remains in effect. Source review
 confirmed that all three apostrophe-containing error messages
 retain their original contents. Manual regression tests exercised
 startup, dues reporting, registration, persistence, input validation
@@ -346,10 +441,17 @@ are finalized.
   ✅ Complete PCEP certification.<br>
   ✅ Restore the official triple-quote convention.<br>
   ✅ Complete manual regression testing after restoration.<br>
-  ✅ Complete official registration and persistence testing for Scott Lang.
+  ✅ Register Scott Lang in the official roster.<br>
+  ✅ Extract CSV loading into a reusable function.<br>
+  ✅ Centralize membership CSV filename configuration.<br>
+  ✅ Implement separate membership statistics calculations and reporting.<br>
+  ✅ Reorganize the administrator menu into four options.<br>
+  ✅ Display both reports after successful registration.<br>
+  ✅ Complete manual functional and regression testing for the new reports.
 
-The membership program loads dictionaries from `members.csv`
-and allows dues reporting without registration. Each successful
+The membership program loads dictionaries from the configured CSV,
+currently `members.csv`, and allows users to view individual dues
+and collective statistics without registering a new member. Each successful
 registration saves one validated record; the menu allows
 additional operations before exit. The repository includes the
 official roster, so the program can run from a fresh clone
@@ -369,8 +471,10 @@ public CSV.
 - A header-only CSV is accepted; its intended policy is unresolved.
 - File read errors other than `FileNotFoundError` may be unhandled.
 - Strict CSV parsing and partial-write recovery are not implemented.
-- Automated tests, payment tracking and outstanding balances
+- Automated tests, payment tracking, and outstanding balance calculations
   are not implemented.
+- Departmental workflows, administrative permissions, and financial
+  auditing are not implemented.
 
 ## Proposed Development Roadmap
 
@@ -389,8 +493,10 @@ public CSV.
 - [✖] Develop automated dues calculation tests.
 - [✔] Separate dues calculations from presentation.
 - [✔] Restore the original quotation convention after PCEP certification.
-- [✖] Extract CSV loading into a reusable function after initial
-  automated dues tests.
+- [✔] Extract CSV loading into a reusable function.
+- [✔] Centralize membership CSV filename configuration.
+- [✔] Separate individual dues reporting from collective statistics.
+- [✔] Reorganize and manually test the four-option administrator menu.
 - [✖] Gradually separate registration responsibilities.
 - [✖] Develop an automated quotation compliance checker.
 - [✖] Integrate automated checks into GitHub workflows.
@@ -401,6 +507,10 @@ public CSV.
 
 CSV is the current storage format.
 No final database decision has been made.
+
+Departmental development remains exploratory. Potential Treasury,
+records, events, and IT functionality is outlined under Future Union
+Administration; it is not a committed implementation sequence.
 
 ## Future Improvements
 
