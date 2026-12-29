@@ -10,6 +10,41 @@ def member_exists(members, target):
             return True
     return False
 
+# CSV loading and validation function
+
+def load_members(csv_file):
+    members = []
+    try:
+        with open(csv_file, newline='''''') as f:
+            reader = csv.reader(f)
+            header = next(reader)
+            if header != ['''name''', '''pinkies''']:
+                print('''Your header isn't correct''')
+                sys.exit(1)
+            for row in reader:
+                number_of_columns = len(row)
+                if number_of_columns != 2:
+                    print('''Your column count is incorrect, oh wise one. Fix your file.''')
+                    sys.exit(1)
+                member = {'''name''': row[0], '''pinkies''': int(row[1])}
+                if member['''pinkies'''] < 0:
+                    print('''Members cannot have negative pinkies!! Fix your csv file''')
+                    sys.exit(1)
+                if member_exists(members, member['''name''']):
+                    print('''Your data has a duplicate member.''')
+                    sys.exit(1)
+                members.append(member)
+    except FileNotFoundError:
+        print('''President Loki, you've lost your members''')
+        sys.exit(1)
+    except ValueError:
+        print('''Invalid pinky count in membership file. Please correct the file.''')
+        sys.exit(1)
+    except StopIteration:
+        print('''Thanos snapped on your membership data, find your missing members.''')
+        sys.exit(1)
+    return members
+
 # Dues calculation function
 
 def calculate_dues(members):
@@ -39,7 +74,7 @@ def display_dues(members):
     print(f'''Total monthly Dues: ${total_monthly_dues:.2f}''')
     print(f'''Total annual Dues: ${total_annual_dues:.2f}''')
 
-# Member registration function and member validation
+# Member registration and validation function
 
 def register_member(members):
     while True:
@@ -76,41 +111,9 @@ def register_member(members):
             print('''The multiverse is collapsing, cannot add new member.''')
             sys.exit(1)
 
-# Import member data
+# Load members
 
-members = []
-
-# Load and validate stored membership data
-
-try:
-    with open('''members.csv''', newline='''''') as f:
-        reader = csv.reader(f)
-        header = next(reader)
-        if header != ['''name''', '''pinkies''']:
-            print('''Your header isn't correct''')
-            sys.exit(1)
-        for row in reader:
-            number_of_columns = len(row)
-            if number_of_columns != 2:
-                print('''Your column count is incorrect, oh wise one. Fix your file.''')
-                sys.exit(1)
-            member = {'''name''': row[0], '''pinkies''': int(row[1])}
-            if member['''pinkies'''] < 0:
-                print('''Members cannot have negative pinkies!! Fix your csv file''')
-                sys.exit(1)
-            if member_exists(members, member['''name''']):
-                print('''Your data has a duplicate member.''')
-                sys.exit(1)
-            members.append(member)
-except FileNotFoundError:
-    print('''President Loki, you've lost your members''')
-    sys.exit(1)
-except ValueError:
-    print('''Invalid pinky count in membership file. Please correct the file.''')
-    sys.exit(1)
-except StopIteration:
-    print('''Thanos snapped on your membership data, find your missing members.''')
-    sys.exit(1)
+members = load_members('''members.csv''')
 
 # Admin Panel to display dues and add new members
 
