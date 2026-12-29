@@ -76,7 +76,7 @@ def display_dues(members):
 
 # Member registration and validation function
 
-def register_member(members):
+def register_member(members, csv_file):
     while True:
         try:
             new_member_name = input('''Enter member name: ''').split()
@@ -99,7 +99,7 @@ def register_member(members):
             if new_member_pinkies < 0:
                 print('''Members cannot have negative pinkies!''')
                 continue
-            with open('''members.csv''', '''a''', newline ='''''') as f:
+            with open(csv_file, '''a''', newline ='''''') as f:
                 writer = csv.writer(f)
                 writer.writerow([new_member_name, new_member_pinkies])
             new_member = {'''name''': new_member_name, '''pinkies''': new_member_pinkies}
@@ -111,9 +111,10 @@ def register_member(members):
             print('''The multiverse is collapsing, cannot add new member.''')
             sys.exit(1)
 
-# Load members
+# Declare csv and load members
 
-members = load_members('''members.csv''')
+csv_file = '''members.csv'''
+members = load_members(csv_file)
 
 # Admin Panel to display dues and add new members
 
@@ -131,7 +132,7 @@ while True:
     if choice == '''1''':
         display_dues(members)
     elif choice == '''2''':
-        register_member(members)
+        register_member(members, csv_file)
         display_dues(members)
     elif choice == '''3''':
         break
